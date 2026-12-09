@@ -8,6 +8,14 @@ use thiserror::Error;
 /// Unique player identifier (128-bit UUID).
 pub type PlayerId = u128;
 
+pub const fn to_sdk_player_id(id: PlayerId) -> sunrise_plugin_sdk::identity::PlayerId {
+    sunrise_plugin_sdk::identity::PlayerId::new(id)
+}
+
+pub const fn from_sdk_player_id(id: sunrise_plugin_sdk::identity::PlayerId) -> PlayerId {
+    id.as_u128()
+}
+
 /// Fixed-point currency amount in minor units (100 = 1.00).
 pub type MoneyCents = i128;
 

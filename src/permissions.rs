@@ -210,3 +210,39 @@ fn wildcard_matches(pattern: &str, node: &str) -> bool {
     let node_segments: Vec<&str> = node.split('.').collect();
     matches_segments(&pattern_segments, &node_segments)
 }
+
+impl sunrise_plugin_sdk::permission::PermissionProvider for PermissionResolver {
+    fn check_permission(
+        &self,
+        _player: sunrise_plugin_sdk::identity::PlayerId,
+        node: &str,
+    ) -> sunrise_plugin_sdk::permission::Tristate {
+        self.decision(node).into()
+    }
+}
+
+#[cfg(test)]
+mod sdk_bridge_tests {
+    use super::*;
+    use sunrise_plugin_sdk::permission::{PermissionProvider, Tristate};
+
+    #[test]
+    fn permission_resolver_implements_sdk_provider() {
+        let resolver =
+            PermissionResolver::from_nodes(["essentials.home", "-essentials.home.other"]);
+        let pid = crate::to_sdk_player_id(7);
+        assert_eq!(crate::from_sdk_player_id(pid), 7);
+        assert_eq!(
+            resolver.check_permission(pid, "essentials.home"),
+            Tristate::True
+        );
+        assert_eq!(
+            resolver.check_permission(pid, "essentials.home.other"),
+            Tristate::False
+        );
+        assert_eq!(
+            resolver.check_permission(pid, "essentials.warp"),
+            Tristate::Undefined
+        );
+    }
+}

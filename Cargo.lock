@@ -227,11 +227,19 @@ name = "sunrise-essentials"
 version = "0.1.0"
 dependencies = [
  "serde",
+ "sunrise-plugin-sdk",
  "sunrise-vault",
  "tempfile",
  "thiserror",
  "toml",
  "uuid",
+]
+
+[[package]]
+name = "sunrise-plugin-sdk"
+version = "0.1.0"
+dependencies = [
+ "serde",
 ]
 
 [[package]]

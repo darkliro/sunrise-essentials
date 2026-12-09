@@ -224,63 +224,11 @@ impl ChatService {
 }
 
 pub fn translate_color_codes(input: &str) -> String {
-    let mut out = String::with_capacity(input.len());
-    let chars: Vec<char> = input.chars().collect();
-    let mut i = 0;
-    while i < chars.len() {
-        if chars[i] == '&' && i + 1 < chars.len() {
-            let next = chars[i + 1];
-            if is_legacy_color_code(next) {
-                out.push('§');
-                out.push(next.to_ascii_lowercase());
-                i += 2;
-                continue;
-            }
-            if next == '#'
-                && i + 7 < chars.len()
-                && chars[i + 2..i + 8].iter().all(|c| c.is_ascii_hexdigit())
-            {
-                out.push('§');
-                out.push('x');
-                for &hex in &chars[i + 2..i + 8] {
-                    out.push('§');
-                    out.push(hex.to_ascii_lowercase());
-                }
-                i += 8;
-                continue;
-            }
-        }
-        out.push(chars[i]);
-        i += 1;
-    }
-    out
+    sunrise_plugin_sdk::text::translate_alternate_color_codes('&', input)
 }
 
 pub fn strip_color_codes(input: &str) -> String {
-    let mut out = String::with_capacity(input.len());
-    let chars: Vec<char> = input.chars().collect();
-    let mut i = 0;
-    while i < chars.len() {
-        let ch = chars[i];
-        if (ch == '&' || ch == '§') && i + 1 < chars.len() {
-            let next = chars[i + 1];
-            if is_legacy_color_code(next) || next.eq_ignore_ascii_case(&'x') {
-                i += 2;
-                continue;
-            }
-            if ch == '&'
-                && next == '#'
-                && i + 7 < chars.len()
-                && chars[i + 2..i + 8].iter().all(|c| c.is_ascii_hexdigit())
-            {
-                i += 8;
-                continue;
-            }
-        }
-        out.push(ch);
-        i += 1;
-    }
-    out
+    sunrise_plugin_sdk::text::strip_color_codes(input)
 }
 
 pub fn format_chat_message(
@@ -296,11 +244,4 @@ pub fn format_chat_message(
         .replace("{SUFFIX}", suffix)
         .replace("{MESSAGE}", message);
     translate_color_codes(&rendered)
-}
-
-fn is_legacy_color_code(c: char) -> bool {
-    matches!(
-        c.to_ascii_lowercase(),
-        '0'..='9' | 'a'..='f' | 'k'..='o' | 'r'
-    )
 }
