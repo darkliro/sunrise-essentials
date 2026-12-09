@@ -36,7 +36,8 @@ category = "workstations"
 module = "Essentials"
 upstream = "/anvil"
 aliases = ["eanvil"]
-status = "todo"
+status = "done"
+tests = ["broadcast_motd_rules_and_portable_workstations"]
 weight = 1
 notes = "Opens up an Anvil."
 
@@ -161,7 +162,8 @@ category = "chat"
 module = "Essentials"
 upstream = "/broadcast"
 aliases = ["bc", "ebc", "bcast", "ebcast", "ebroadcast", "shout", "eshout"]
-status = "todo"
+status = "done"
+tests = ["broadcast_motd_rules_and_portable_workstations"]
 weight = 3
 notes = "Broadcasts a message to the entire server."
 
@@ -364,7 +366,8 @@ category = "items"
 module = "Essentials"
 upstream = "/enchant"
 aliases = ["eenchant", "enchantment", "eenchantment"]
-status = "todo"
+status = "done"
+tests = ["repair_and_enchant_update_held_items"]
 weight = 2
 notes = "Enchants the item the user is holding."
 
@@ -375,7 +378,8 @@ category = "moderation"
 module = "Essentials"
 upstream = "/enderchest"
 aliases = ["echest", "eechest", "eenderchest", "endersee", "eendersee", "ec", "eec"]
-status = "todo"
+status = "done"
+tests = ["ignore_and_inventory_inspection_flows"]
 weight = 2
 notes = "Lets you see inside an enderchest."
 
@@ -465,7 +469,8 @@ category = "player"
 module = "Essentials"
 upstream = "/gamemode"
 aliases = ["adventure", "eadventure", "adventuremode", "eadventuremode", "creative", "ecreative", "eecreative", "creativemode", "ecreativemode", "egamemode", "gm", "egm", "gma", "egma", "gmc", "egmc", "gms", "egms", "gmt", "egmt", "survival", "esurvival", "survivalmode", "esurvivalmode", "gmsp", "sp", "egmsp", "spec", "spectator"]
-status = "todo"
+status = "done"
+tests = ["gamemode_and_speed_commands_enforce_permissions"]
 weight = 3
 notes = "Change player gamemode."
 
@@ -601,7 +606,7 @@ module = "Essentials"
 upstream = "/ignore"
 aliases = ["eignore", "unignore", "eunignore", "delignore", "edelignore", "remignore", "eremignore", "rmignore", "ermignore"]
 status = "done"
-tests = ["nick_msg_reply_ignore_and_afk_flows"]
+tests = ["nick_msg_reply_ignore_and_afk_flows", "ignore_and_inventory_inspection_flows"]
 weight = 3
 notes = "Ignore or unignore other players."
 
@@ -623,7 +628,8 @@ category = "moderation"
 module = "Essentials"
 upstream = "/invsee"
 aliases = ["einvsee"]
-status = "todo"
+status = "done"
+tests = ["ignore_and_inventory_inspection_flows"]
 weight = 3
 notes = "See the inventory of other players."
 
@@ -814,7 +820,8 @@ category = "chat"
 module = "Essentials"
 upstream = "/mail"
 aliases = ["email", "eemail", "memo", "ememo"]
-status = "todo"
+status = "done"
+tests = ["mail_send_read_and_clear_lifecycle"]
 weight = 3
 notes = "Manages inter-player, intra-server mail."
 
@@ -847,7 +854,8 @@ category = "chat"
 module = "Essentials"
 upstream = "/motd"
 aliases = ["emotd"]
-status = "todo"
+status = "done"
+tests = ["broadcast_motd_rules_and_portable_workstations"]
 weight = 3
 notes = "Views the Message Of The Day."
 
@@ -1128,7 +1136,8 @@ category = "items"
 module = "Essentials"
 upstream = "/repair"
 aliases = ["fix", "efix", "erepair"]
-status = "todo"
+status = "done"
+tests = ["repair_and_enchant_update_held_items"]
 weight = 2
 notes = "Repairs the durability of one or all items."
 
@@ -1150,7 +1159,8 @@ category = "chat"
 module = "Essentials"
 upstream = "/rules"
 aliases = ["erules"]
-status = "todo"
+status = "done"
+tests = ["broadcast_motd_rules_and_portable_workstations"]
 weight = 3
 notes = "Views the server rules."
 
@@ -1318,7 +1328,8 @@ category = "player"
 module = "Essentials"
 upstream = "/speed"
 aliases = ["flyspeed", "eflyspeed", "fspeed", "efspeed", "espeed", "walkspeed", "ewalkspeed", "wspeed", "ewspeed"]
-status = "todo"
+status = "done"
+tests = ["gamemode_and_speed_commands_enforce_permissions"]
 weight = 3
 notes = "Change your speed limits."
 
@@ -1396,7 +1407,8 @@ category = "world"
 module = "Essentials"
 upstream = "/time"
 aliases = ["day", "eday", "night", "enight", "etime"]
-status = "todo"
+status = "done"
+tests = ["time_and_weather_commands_shift_world_state"]
 weight = 3
 notes = "Display/Change the world time. Defaults to current world."
 
@@ -1690,7 +1702,8 @@ category = "world"
 module = "Essentials"
 upstream = "/weather"
 aliases = ["rain", "erain", "sky", "esky", "storm", "estorm", "sun", "esun", "eweather"]
-status = "todo"
+status = "done"
+tests = ["time_and_weather_commands_shift_world_state"]
 weight = 3
 notes = "Sets the weather."
 
@@ -1712,7 +1725,8 @@ category = "workstations"
 module = "Essentials"
 upstream = "/workbench"
 aliases = ["craft", "ecraft", "wb", "ewb", "wbench", "ewbench", "eworkbench"]
-status = "todo"
+status = "done"
+tests = ["broadcast_motd_rules_and_portable_workstations"]
 weight = 1
 notes = "Opens up a workbench."
 

@@ -168,7 +168,9 @@ impl ModerationService {
             },
         };
         self.jailed.insert(target, sentence.clone());
-        let loc = self.jails.get(&key).expect("jail existence checked above");
+        let loc = self.jails.get(&key).ok_or_else(|| {
+            EssentialsError::InvalidArgument(format!("unknown jail: {jail_name}"))
+        })?;
         Ok((loc, sentence))
     }
 

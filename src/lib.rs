@@ -69,5 +69,6 @@ pub mod signs;
 pub mod spawn;
 pub mod teleport;
 pub mod userdata;
+pub mod utility;
 pub mod vault_bridge;
 pub mod warps;
