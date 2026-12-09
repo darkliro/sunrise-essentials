@@ -2050,7 +2050,8 @@ category = "config"
 module = "Core"
 upstream = "config.yml / settings loader & hot reload"
 aliases = []
-status = "todo"
+status = "done"
+tests = ["config_defaults_reload_and_validation"]
 weight = 3
 notes = "Core configuration schema, defaults, reload, and validation."
 
@@ -2061,7 +2062,8 @@ category = "config"
 module = "Core"
 upstream = "messages / i18n formatting"
 aliases = []
-status = "todo"
+status = "done"
+tests = ["message_catalog_interpolation_and_color_codes"]
 weight = 3
 notes = "Localized message catalog, placeholder substitution, legacy color/hex formatting."
 
@@ -2072,7 +2074,8 @@ category = "config"
 module = "Core"
 upstream = "userdata persistence (homes, money, mute, jail, mail, timestamps)"
 aliases = []
-status = "todo"
+status = "done"
+tests = ["userdata_store_persistence_and_offline_lookup"]
 weight = 3
 notes = "Per-player persistent storage, offline lookup by UUID/username."
 
@@ -2083,7 +2086,8 @@ category = "config"
 module = "Core"
 upstream = "permission node resolver & wildcards"
 aliases = []
-status = "todo"
+status = "done"
+tests = ["permission_wildcards_and_numeric_limits"]
 weight = 3
 notes = "Permission checks, group limits (sethome.multiple, kits, signs, chat colors)."
 

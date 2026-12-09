@@ -58,12 +58,16 @@ pub enum EssentialsError {
 pub type Result<T> = std::result::Result<T, EssentialsError>;
 
 pub mod chat;
+pub mod config;
 pub mod economy;
 pub mod homes;
 pub mod kits;
+pub mod messages;
 pub mod moderation;
+pub mod permissions;
 pub mod signs;
 pub mod spawn;
 pub mod teleport;
+pub mod userdata;
 pub mod vault_bridge;
 pub mod warps;
