@@ -1,0 +1,2172 @@
+# EssentialsX parity ledger for sunrise-essentials.
+#
+# Generated from upstream oracle /tmp/upstream-essentialsx (156 commands, 24 signs, 11 core subsystems).
+# Total topics: 191
+#
+# status: "done" | "partial" | "todo" | "platform"
+# weight: 1 (nice-to-have) | 2 (standard) | 3 (core server workflow)
+
+[[topic]]
+id = "cmd.chat.afk"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/afk"
+aliases = ["eafk", "away", "eaway"]
+status = "done"
+tests = ["nick_msg_reply_ignore_and_afk_flows"]
+weight = 3
+notes = "Marks you as away-from-keyboard."
+
+[[topic]]
+id = "cmd.moderation.antioch"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/antioch"
+aliases = ["eantioch", "grenade", "egrenade", "tnt", "etnt"]
+status = "todo"
+weight = 2
+notes = "A little surprise for operators."
+
+[[topic]]
+id = "cmd.workstations.anvil"
+kind = "command"
+category = "workstations"
+module = "Essentials"
+upstream = "/anvil"
+aliases = ["eanvil"]
+status = "todo"
+weight = 1
+notes = "Opens up an Anvil."
+
+[[topic]]
+id = "cmd.teleport.back"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/back"
+aliases = ["eback", "return", "ereturn"]
+status = "done"
+tests = ["back_safe_tp_and_direct_navigation_commands"]
+weight = 3
+notes = "Teleports you to your location prior to tp/spawn/warp."
+
+[[topic]]
+id = "cmd.admin.backup"
+kind = "command"
+category = "admin"
+module = "Essentials"
+upstream = "/backup"
+aliases = ["ebackup"]
+status = "todo"
+weight = 1
+notes = "Runs the backup if configured."
+
+[[topic]]
+id = "cmd.economy.balance"
+kind = "command"
+category = "economy"
+module = "Essentials"
+upstream = "/balance"
+aliases = ["bal", "ebal", "ebalance", "money", "emoney"]
+status = "done"
+tests = ["vault_backed_bal_pay_eco_and_baltop"]
+weight = 3
+notes = "States the current balance of a player."
+
+[[topic]]
+id = "cmd.economy.balancetop"
+kind = "command"
+category = "economy"
+module = "Essentials"
+upstream = "/balancetop"
+aliases = ["ebalancetop", "baltop", "ebaltop"]
+status = "done"
+tests = ["vault_backed_bal_pay_eco_and_baltop"]
+weight = 3
+notes = "Gets the top balance values."
+
+[[topic]]
+id = "cmd.moderation.ban"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/ban"
+aliases = ["eban"]
+status = "todo"
+weight = 3
+notes = "Bans a player."
+
+[[topic]]
+id = "cmd.moderation.banip"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/banip"
+aliases = ["ebanip"]
+status = "todo"
+weight = 2
+notes = "Bans an IP address."
+
+[[topic]]
+id = "cmd.moderation.beezooka"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/beezooka"
+aliases = ["ebeezooka", "beecannon", "ebeecannon"]
+status = "todo"
+weight = 2
+notes = "Throw an exploding bee at your opponent."
+
+[[topic]]
+id = "cmd.items.book"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/book"
+aliases = ["ebook"]
+status = "todo"
+weight = 2
+notes = "Allows reopening and editing of sealed books."
+
+[[topic]]
+id = "cmd.teleport.bottom"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/bottom"
+aliases = ["ebottom"]
+status = "done"
+tests = ["back_safe_tp_and_direct_navigation_commands"]
+weight = 2
+notes = "Teleport to the lowest block at your current position."
+
+[[topic]]
+id = "cmd.world.break"
+kind = "command"
+category = "world"
+module = "Essentials"
+upstream = "/break"
+aliases = ["ebreak"]
+status = "todo"
+weight = 1
+notes = "Breaks the block you are looking at."
+
+[[topic]]
+id = "cmd.chat.broadcast"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/broadcast"
+aliases = ["bc", "ebc", "bcast", "ebcast", "ebroadcast", "shout", "eshout"]
+status = "todo"
+weight = 3
+notes = "Broadcasts a message to the entire server."
+
+[[topic]]
+id = "cmd.chat.broadcastworld"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/broadcastworld"
+aliases = ["bcw", "ebcw", "bcastw", "ebcastw", "ebroadcastworld", "shoutworld", "eshoutworld"]
+status = "todo"
+weight = 2
+notes = "Broadcasts a message to a world."
+
+[[topic]]
+id = "cmd.world.bigtree"
+kind = "command"
+category = "world"
+module = "Essentials"
+upstream = "/bigtree"
+aliases = ["ebigtree", "largetree", "elargetree"]
+status = "todo"
+weight = 1
+notes = "Spawn a big tree where you are looking."
+
+[[topic]]
+id = "cmd.moderation.burn"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/burn"
+aliases = ["eburn"]
+status = "todo"
+weight = 2
+notes = "Set a player on fire."
+
+[[topic]]
+id = "cmd.workstations.cartographytable"
+kind = "command"
+category = "workstations"
+module = "Essentials"
+upstream = "/cartographytable"
+aliases = ["ecartographytable", "carttable", "ecarttable"]
+status = "todo"
+weight = 1
+notes = "Opens up a cartography table."
+
+[[topic]]
+id = "cmd.items.clearinventory"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/clearinventory"
+aliases = ["ci", "eci", "clean", "eclean", "clear", "eclear", "clearinvent", "eclearinvent", "eclearinventory"]
+status = "todo"
+weight = 3
+notes = "Clear all items in your inventory."
+
+[[topic]]
+id = "cmd.items.clearinventoryconfirmtoggle"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/clearinventoryconfirmtoggle"
+aliases = ["eclearinventoryconfirmtoggle", "clearinventoryconfirmoff", "eclearinventoryconfirmoff", "clearconfirmoff", "eclearconfirmoff", "clearconfirmon", "eclearconfirmon", "clearconfirm", "eclearconfirm"]
+status = "todo"
+weight = 2
+notes = "Toggles whether you are prompted to confirm inventory clears."
+
+[[topic]]
+id = "cmd.items.condense"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/condense"
+aliases = ["econdense", "compact", "ecompact", "blocks", "eblocks", "toblocks", "etoblocks"]
+status = "todo"
+weight = 2
+notes = "Condenses items into a more compact blocks."
+
+[[topic]]
+id = "cmd.player.compass"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/compass"
+aliases = ["ecompass", "direction", "edirection"]
+status = "todo"
+weight = 2
+notes = "Describes your current bearing."
+
+[[topic]]
+id = "cmd.kits.createkit"
+kind = "command"
+category = "kits"
+module = "Essentials"
+upstream = "/createkit"
+aliases = ["kitcreate", "createk", "kc", "ck"]
+status = "done"
+tests = ["kits_create_claim_cooldowns_and_onetime"]
+weight = 3
+notes = "Create a kit in game!"
+
+[[topic]]
+id = "cmd.chat.customtext"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/customtext"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Allows you to create custom text commands."
+
+[[topic]]
+id = "cmd.homes.delhome"
+kind = "command"
+category = "homes"
+module = "Essentials"
+upstream = "/delhome"
+aliases = ["edelhome", "remhome", "eremhome", "rmhome", "ermhome"]
+status = "done"
+tests = ["homes_crud_limits_and_bed_fallback"]
+weight = 3
+notes = "Removes a home."
+
+[[topic]]
+id = "cmd.moderation.deljail"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/deljail"
+aliases = ["edeljail", "remjail", "eremjail", "rmjail", "ermjail"]
+status = "todo"
+weight = 2
+notes = "Removes a jail."
+
+[[topic]]
+id = "cmd.kits.delkit"
+kind = "command"
+category = "kits"
+module = "Essentials"
+upstream = "/delkit"
+aliases = ["edelkit", "remkit", "eremkit", "rmkit", "ermkit", "deletekit", "edeletekit"]
+status = "done"
+tests = ["kits_create_claim_cooldowns_and_onetime"]
+weight = 3
+notes = "Deletes the specified kit."
+
+[[topic]]
+id = "cmd.warps.delwarp"
+kind = "command"
+category = "warps"
+module = "Essentials"
+upstream = "/delwarp"
+aliases = ["edelwarp", "remwarp", "eremwarp", "rmwarp", "ermwarp"]
+status = "done"
+tests = ["warps_crud_info_permissions_and_cost"]
+weight = 3
+notes = "Deletes the specified warp."
+
+[[topic]]
+id = "cmd.player.depth"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/depth"
+aliases = ["edepth", "height", "eheight"]
+status = "todo"
+weight = 2
+notes = "States current depth, relative to sea level."
+
+[[topic]]
+id = "cmd.items.disposal"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/disposal"
+aliases = ["edisposal", "trash", "etrash"]
+status = "todo"
+weight = 2
+notes = "Opens a portable disposal menu."
+
+[[topic]]
+id = "cmd.economy.eco"
+kind = "command"
+category = "economy"
+module = "Essentials"
+upstream = "/eco"
+aliases = ["eeco", "economy", "eeconomy"]
+status = "done"
+tests = ["vault_backed_bal_pay_eco_and_baltop"]
+weight = 3
+notes = "Manages the server economy."
+
+[[topic]]
+id = "cmd.items.enchant"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/enchant"
+aliases = ["eenchant", "enchantment", "eenchantment"]
+status = "todo"
+weight = 2
+notes = "Enchants the item the user is holding."
+
+[[topic]]
+id = "cmd.moderation.enderchest"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/enderchest"
+aliases = ["echest", "eechest", "eenderchest", "endersee", "eendersee", "ec", "eec"]
+status = "todo"
+weight = 2
+notes = "Lets you see inside an enderchest."
+
+[[topic]]
+id = "cmd.admin.essentials"
+kind = "command"
+category = "admin"
+module = "Essentials"
+upstream = "/essentials"
+aliases = ["eessentials", "ess", "eess", "essversion"]
+status = "todo"
+weight = 3
+notes = "Reloads essentials."
+
+[[topic]]
+id = "cmd.player.exp"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/exp"
+aliases = ["eexp", "xp"]
+status = "todo"
+weight = 2
+notes = "Give, set, reset, or look at a players experience."
+
+[[topic]]
+id = "cmd.player.ext"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/ext"
+aliases = ["eext", "extinguish", "eextinguish"]
+status = "todo"
+weight = 2
+notes = "Extinguish players."
+
+[[topic]]
+id = "cmd.player.feed"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/feed"
+aliases = ["eat", "eeat", "efeed"]
+status = "done"
+tests = ["vanish_god_fly_heal_and_feed_states"]
+weight = 3
+notes = "Satisfy the hunger."
+
+[[topic]]
+id = "cmd.player.fly"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/fly"
+aliases = ["efly"]
+status = "done"
+tests = ["vanish_god_fly_heal_and_feed_states"]
+weight = 3
+notes = "Take off, and soar!"
+
+[[topic]]
+id = "cmd.world.fireball"
+kind = "command"
+category = "world"
+module = "Essentials"
+upstream = "/fireball"
+aliases = ["efireball", "fireentity", "efireentity", "fireskull", "efireskull"]
+status = "todo"
+weight = 1
+notes = "Throw a fireball or other assorted projectiles."
+
+[[topic]]
+id = "cmd.items.firework"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/firework"
+aliases = ["efirework"]
+status = "todo"
+weight = 2
+notes = "Allows you to modify a stack of fireworks."
+
+[[topic]]
+id = "cmd.player.gamemode"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/gamemode"
+aliases = ["adventure", "eadventure", "adventuremode", "eadventuremode", "creative", "ecreative", "eecreative", "creativemode", "ecreativemode", "egamemode", "gm", "egm", "gma", "egma", "gmc", "egmc", "gms", "egms", "gmt", "egmt", "survival", "esurvival", "survivalmode", "esurvivalmode", "gmsp", "sp", "egmsp", "spec", "spectator"]
+status = "todo"
+weight = 3
+notes = "Change player gamemode."
+
+[[topic]]
+id = "cmd.admin.gc"
+kind = "command"
+category = "admin"
+module = "Essentials"
+upstream = "/gc"
+aliases = ["lag", "elag", "egc", "mem", "emem", "memory", "ememory", "uptime", "euptime", "tps", "etps", "entities", "eentities"]
+status = "todo"
+weight = 1
+notes = "Reports memory, uptime and tick info."
+
+[[topic]]
+id = "cmd.player.getpos"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/getpos"
+aliases = ["coords", "egetpos", "position", "eposition", "whereami", "ewhereami", "getlocation", "egetlocation", "getloc", "egetloc"]
+status = "todo"
+weight = 2
+notes = "Get your current coordinates or those of a player."
+
+[[topic]]
+id = "cmd.items.give"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/give"
+aliases = ["egive"]
+status = "todo"
+weight = 3
+notes = "Give a player an item."
+
+[[topic]]
+id = "cmd.player.god"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/god"
+aliases = ["egod", "godmode", "egodmode", "tgm", "etgm"]
+status = "done"
+tests = ["vanish_god_fly_heal_and_feed_states"]
+weight = 3
+notes = "Enables your godly powers."
+
+[[topic]]
+id = "cmd.workstations.grindstone"
+kind = "command"
+category = "workstations"
+module = "Essentials"
+upstream = "/grindstone"
+aliases = ["egrindstone"]
+status = "todo"
+weight = 1
+notes = "Opens up a grindstone."
+
+[[topic]]
+id = "cmd.player.hat"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/hat"
+aliases = ["ehat", "head", "ehead"]
+status = "todo"
+weight = 2
+notes = "Get some cool new headgear."
+
+[[topic]]
+id = "cmd.player.heal"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/heal"
+aliases = ["eheal"]
+status = "done"
+tests = ["vanish_god_fly_heal_and_feed_states"]
+weight = 3
+notes = "Heals you or the given player."
+
+[[topic]]
+id = "cmd.chat.help"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/help"
+aliases = ["ehelp"]
+status = "todo"
+weight = 2
+notes = "Views a list of available commands."
+
+[[topic]]
+id = "cmd.chat.helpop"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/helpop"
+aliases = ["ac", "eac", "amsg", "eamsg", "ehelpop"]
+status = "todo"
+weight = 2
+notes = "Message online admins."
+
+[[topic]]
+id = "cmd.homes.home"
+kind = "command"
+category = "homes"
+module = "Essentials"
+upstream = "/home"
+aliases = ["ehome", "homes", "ehomes"]
+status = "done"
+tests = ["homes_crud_limits_and_bed_fallback"]
+weight = 3
+notes = "Teleport to your home."
+
+[[topic]]
+id = "cmd.player.ice"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/ice"
+aliases = ["eice", "efreeze"]
+status = "todo"
+weight = 2
+notes = "Cools a player off."
+
+[[topic]]
+id = "cmd.chat.ignore"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/ignore"
+aliases = ["eignore", "unignore", "eunignore", "delignore", "edelignore", "remignore", "eremignore", "rmignore", "ermignore"]
+status = "done"
+tests = ["nick_msg_reply_ignore_and_afk_flows"]
+weight = 3
+notes = "Ignore or unignore other players."
+
+[[topic]]
+id = "cmd.chat.info"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/info"
+aliases = ["about", "eabout", "ifo", "eifo", "einfo", "inform", "einform", "news", "enews"]
+status = "todo"
+weight = 2
+notes = "Shows information set by the server owner."
+
+[[topic]]
+id = "cmd.moderation.invsee"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/invsee"
+aliases = ["einvsee"]
+status = "todo"
+weight = 3
+notes = "See the inventory of other players."
+
+[[topic]]
+id = "cmd.items.item"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/item"
+aliases = ["i", "eitem", "ei"]
+status = "todo"
+weight = 2
+notes = "Spawn an item."
+
+[[topic]]
+id = "cmd.items.itemdb"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/itemdb"
+aliases = ["dura", "edura", "durability", "edurability", "eitemdb", "itemno", "eitemno"]
+status = "todo"
+weight = 2
+notes = "Searches for an item."
+
+[[topic]]
+id = "cmd.items.itemlore"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/itemlore"
+aliases = ["lore", "elore", "ilore", "eilore", "eitemlore"]
+status = "todo"
+weight = 2
+notes = "Edit the lore of an item."
+
+[[topic]]
+id = "cmd.items.itemname"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/itemname"
+aliases = ["iname", "einame", "eitemname", "itemrename", "irename", "eitemrename", "eirename"]
+status = "todo"
+weight = 2
+notes = "Names an item."
+
+[[topic]]
+id = "cmd.misc.jailedplayers"
+kind = "command"
+category = "misc"
+module = "Essentials"
+upstream = "/jailedplayers"
+aliases = ["ejailedplayers", "ejailed", "ejp"]
+status = "todo"
+weight = 1
+notes = "List all jailed players."
+
+[[topic]]
+id = "cmd.moderation.jails"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/jails"
+aliases = ["ejails"]
+status = "todo"
+weight = 2
+notes = "List all jails."
+
+[[topic]]
+id = "cmd.teleport.jump"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/jump"
+aliases = ["j", "ej", "ejump", "jumpto", "ejumpto"]
+status = "done"
+tests = ["back_safe_tp_and_direct_navigation_commands"]
+weight = 2
+notes = "Jumps to the nearest block in the line of sight."
+
+[[topic]]
+id = "cmd.moderation.kick"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/kick"
+aliases = ["ekick"]
+status = "done"
+tests = ["mute_jail_tempban_and_kick_lifecycle"]
+weight = 3
+notes = "Kicks a specified player with a reason."
+
+[[topic]]
+id = "cmd.moderation.kickall"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/kickall"
+aliases = ["ekickall"]
+status = "todo"
+weight = 2
+notes = "Kicks all players off the server except the issuer."
+
+[[topic]]
+id = "cmd.moderation.kill"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/kill"
+aliases = ["ekill"]
+status = "todo"
+weight = 2
+notes = "Kills specified player."
+
+[[topic]]
+id = "cmd.kits.kit"
+kind = "command"
+category = "kits"
+module = "Essentials"
+upstream = "/kit"
+aliases = ["ekit", "kits", "ekits"]
+status = "done"
+tests = ["kits_create_claim_cooldowns_and_onetime"]
+weight = 3
+notes = "Obtains the specified kit or views all available kits."
+
+[[topic]]
+id = "cmd.kits.kitreset"
+kind = "command"
+category = "kits"
+module = "Essentials"
+upstream = "/kitreset"
+aliases = ["ekitreset", "kitr", "ekitr", "resetkit", "eresetkit"]
+status = "done"
+tests = ["kits_create_claim_cooldowns_and_onetime"]
+weight = 2
+notes = "Resets the cooldown on the specified kit."
+
+[[topic]]
+id = "cmd.moderation.kittycannon"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/kittycannon"
+aliases = ["ekittycannon"]
+status = "todo"
+weight = 2
+notes = "Throw an exploding kitten at your opponent."
+
+[[topic]]
+id = "cmd.moderation.lightning"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/lightning"
+aliases = ["elightning", "shock", "eshock", "smite", "esmite", "strike", "estrike", "thor", "ethor"]
+status = "todo"
+weight = 2
+notes = "The power of Thor. Strike at cursor or player."
+
+[[topic]]
+id = "cmd.chat.list"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/list"
+aliases = ["elist", "online", "eonline", "playerlist", "eplayerlist", "plist", "eplist", "who", "ewho"]
+status = "todo"
+weight = 2
+notes = "List all online players."
+
+[[topic]]
+id = "cmd.workstations.loom"
+kind = "command"
+category = "workstations"
+module = "Essentials"
+upstream = "/loom"
+aliases = ["eloom"]
+status = "todo"
+weight = 1
+notes = "Opens up a loom."
+
+[[topic]]
+id = "cmd.chat.mail"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/mail"
+aliases = ["email", "eemail", "memo", "ememo"]
+status = "todo"
+weight = 3
+notes = "Manages inter-player, intra-server mail."
+
+[[topic]]
+id = "cmd.chat.me"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/me"
+aliases = ["action", "eaction", "describe", "edescribe", "eme"]
+status = "todo"
+weight = 2
+notes = "Describes an action in the context of the player."
+
+[[topic]]
+id = "cmd.items.more"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/more"
+aliases = ["emore"]
+status = "todo"
+weight = 2
+notes = "Fills the item stack in hand to specified amount, or to maximum size if none is specified."
+
+[[topic]]
+id = "cmd.chat.motd"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/motd"
+aliases = ["emotd"]
+status = "todo"
+weight = 3
+notes = "Views the Message Of The Day."
+
+[[topic]]
+id = "cmd.chat.msg"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/msg"
+aliases = ["w", "m", "t", "pm", "emsg", "epm", "tell", "etell", "whisper", "ewhisper"]
+status = "done"
+tests = ["nick_msg_reply_ignore_and_afk_flows"]
+weight = 3
+notes = "Sends a private message to the specified player."
+
+[[topic]]
+id = "cmd.chat.msgtoggle"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/msgtoggle"
+aliases = ["emsgtoggle"]
+status = "todo"
+weight = 2
+notes = "Blocks receiving all private messages."
+
+[[topic]]
+id = "cmd.moderation.mute"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/mute"
+aliases = ["emute", "silence", "esilence", "unmute", "eunmute"]
+status = "done"
+tests = ["mute_jail_tempban_and_kick_lifecycle"]
+weight = 3
+notes = "Mutes or unmutes a player."
+
+[[topic]]
+id = "cmd.player.near"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/near"
+aliases = ["enear", "nearby", "enearby"]
+status = "todo"
+weight = 2
+notes = "Lists the players near by or around a player."
+
+[[topic]]
+id = "cmd.chat.nick"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/nick"
+aliases = ["enick", "nickname", "enickname"]
+status = "done"
+tests = ["nick_msg_reply_ignore_and_afk_flows"]
+weight = 3
+notes = "Change your nickname or that of another player."
+
+[[topic]]
+id = "cmd.moderation.nuke"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/nuke"
+aliases = ["enuke"]
+status = "todo"
+weight = 2
+notes = "May death rain upon them."
+
+[[topic]]
+id = "cmd.misc.tpoffline"
+kind = "command"
+category = "misc"
+module = "Essentials"
+upstream = "/tpoffline"
+aliases = ["otp", "offlinetp", "tpoff", "tpoffline", "etpoffline"]
+status = "todo"
+weight = 1
+notes = "Teleport to a player's last known logout location"
+
+[[topic]]
+id = "cmd.economy.pay"
+kind = "command"
+category = "economy"
+module = "Essentials"
+upstream = "/pay"
+aliases = ["epay"]
+status = "done"
+tests = ["vault_backed_bal_pay_eco_and_baltop"]
+weight = 3
+notes = "Pays another player from your balance."
+
+[[topic]]
+id = "cmd.economy.paytoggle"
+kind = "command"
+category = "economy"
+module = "Essentials"
+upstream = "/paytoggle"
+aliases = ["epaytoggle", "payoff", "epayoff", "payon", "epayon"]
+status = "done"
+tests = ["vault_backed_bal_pay_eco_and_baltop"]
+weight = 2
+notes = "Toggles whether you are accepting payments."
+
+[[topic]]
+id = "cmd.economy.payconfirmtoggle"
+kind = "command"
+category = "economy"
+module = "Essentials"
+upstream = "/payconfirmtoggle"
+aliases = ["epayconfirmtoggle", "payconfirmoff", "epayconfirmoff", "payconfirmon", "epayconfirmon", "payconfirm", "epayconfirm"]
+status = "todo"
+weight = 2
+notes = "Toggles whether you are prompted to confirm payments."
+
+[[topic]]
+id = "cmd.player.ping"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/ping"
+aliases = ["echo", "eecho", "eping", "pong", "epong"]
+status = "todo"
+weight = 2
+notes = "Pong!"
+
+[[topic]]
+id = "cmd.player.playtime"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/playtime"
+aliases = ["eplaytime"]
+status = "todo"
+weight = 2
+notes = "Shows a player's time played in game"
+
+[[topic]]
+id = "cmd.items.potion"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/potion"
+aliases = ["epotion", "elixer", "eelixer"]
+status = "todo"
+weight = 2
+notes = "Adds custom potion effects to a potion."
+
+[[topic]]
+id = "cmd.items.powertool"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/powertool"
+aliases = ["epowertool", "pt", "ept"]
+status = "todo"
+weight = 2
+notes = "Assigns a command to the item in hand."
+
+[[topic]]
+id = "cmd.items.powertoollist"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/powertoollist"
+aliases = ["epowertoollist", "ptlist", "eptlist"]
+status = "todo"
+weight = 2
+notes = "Lists all current powertools."
+
+[[topic]]
+id = "cmd.items.powertooltoggle"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/powertooltoggle"
+aliases = ["epowertooltoggle", "ptt", "eptt", "pttoggle", "epttoggle"]
+status = "todo"
+weight = 2
+notes = "Enables or disables all current powertools."
+
+[[topic]]
+id = "cmd.player.ptime"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/ptime"
+aliases = ["playertime", "eplayertime", "eptime"]
+status = "todo"
+weight = 2
+notes = "Adjust player's client time. Add @ prefix to fix."
+
+[[topic]]
+id = "cmd.player.pweather"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/pweather"
+aliases = ["playerweather", "eplayerweather", "epweather"]
+status = "todo"
+weight = 2
+notes = "Adjust a player's weather"
+
+[[topic]]
+id = "cmd.chat.r"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/r"
+aliases = ["er", "reply", "ereply"]
+status = "done"
+tests = ["nick_msg_reply_ignore_and_afk_flows"]
+weight = 3
+notes = "Quickly reply to the last player to message you."
+
+[[topic]]
+id = "cmd.chat.rtoggle"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/rtoggle"
+aliases = ["ertoggle", "replytoggle", "ereplytoggle"]
+status = "todo"
+weight = 2
+notes = "Change whether the recipient of the reply is last recipient or last sender"
+
+[[topic]]
+id = "cmd.chat.realname"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/realname"
+aliases = ["erealname"]
+status = "todo"
+weight = 2
+notes = "Displays the username of a user based on nick."
+
+[[topic]]
+id = "cmd.items.recipe"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/recipe"
+aliases = ["formula", "eformula", "method", "emethod", "erecipe", "recipes", "erecipes"]
+status = "todo"
+weight = 2
+notes = "Displays how to craft items."
+
+[[topic]]
+id = "cmd.world.remove"
+kind = "command"
+category = "world"
+module = "Essentials"
+upstream = "/remove"
+aliases = ["eremove", "butcher", "ebutcher", "killall", "ekillall", "mobkill", "emobkill"]
+status = "todo"
+weight = 1
+notes = "Removes entities in your world."
+
+[[topic]]
+id = "cmd.misc.renamehome"
+kind = "command"
+category = "misc"
+module = "Essentials"
+upstream = "/renamehome"
+aliases = ["erenamehome"]
+status = "todo"
+weight = 1
+notes = "Renames a home."
+
+[[topic]]
+id = "cmd.items.repair"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/repair"
+aliases = ["fix", "efix", "erepair"]
+status = "todo"
+weight = 2
+notes = "Repairs the durability of one or all items."
+
+[[topic]]
+id = "cmd.player.rest"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/rest"
+aliases = ["erest"]
+status = "todo"
+weight = 2
+notes = "Rests you or the given player."
+
+[[topic]]
+id = "cmd.chat.rules"
+kind = "command"
+category = "chat"
+module = "Essentials"
+upstream = "/rules"
+aliases = ["erules"]
+status = "todo"
+weight = 3
+notes = "Views the server rules."
+
+[[topic]]
+id = "cmd.moderation.seen"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/seen"
+aliases = ["eseen", "ealts", "alts"]
+status = "todo"
+weight = 2
+notes = "Shows the last logout time of a player."
+
+[[topic]]
+id = "cmd.economy.sell"
+kind = "command"
+category = "economy"
+module = "Essentials"
+upstream = "/sell"
+aliases = ["esell"]
+status = "todo"
+weight = 2
+notes = "Sells the item currently in your hand."
+
+[[topic]]
+id = "cmd.homes.sethome"
+kind = "command"
+category = "homes"
+module = "Essentials"
+upstream = "/sethome"
+aliases = ["esethome", "createhome", "ecreatehome"]
+status = "done"
+tests = ["homes_crud_limits_and_bed_fallback"]
+weight = 3
+notes = "Set your home to your current location."
+
+[[topic]]
+id = "cmd.moderation.setjail"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/setjail"
+aliases = ["esetjail", "createjail", "ecreatejail"]
+status = "done"
+tests = ["mute_jail_tempban_and_kick_lifecycle"]
+weight = 3
+notes = "Creates a jail where you specified named [jailname]."
+
+[[topic]]
+id = "cmd.misc.settpr"
+kind = "command"
+category = "misc"
+module = "Essentials"
+upstream = "/settpr"
+aliases = ["esettpr", "settprandom", "esettprandom"]
+status = "todo"
+weight = 1
+notes = "Set the random teleport location and parameters."
+
+[[topic]]
+id = "cmd.warps.setwarp"
+kind = "command"
+category = "warps"
+module = "Essentials"
+upstream = "/setwarp"
+aliases = ["createwarp", "ecreatewarp", "esetwarp"]
+status = "done"
+tests = ["warps_crud_info_permissions_and_cost"]
+weight = 3
+notes = "Creates a new warp."
+
+[[topic]]
+id = "cmd.economy.setworth"
+kind = "command"
+category = "economy"
+module = "Essentials"
+upstream = "/setworth"
+aliases = ["esetworth"]
+status = "todo"
+weight = 2
+notes = "Set the sell value of an item."
+
+[[topic]]
+id = "cmd.kits.showkit"
+kind = "command"
+category = "kits"
+module = "Essentials"
+upstream = "/showkit"
+aliases = ["kitpreview", "preview", "kitshow"]
+status = "todo"
+weight = 2
+notes = "Show contents of a kit."
+
+[[topic]]
+id = "cmd.signs.editsign"
+kind = "command"
+category = "signs"
+module = "Essentials"
+upstream = "/editsign"
+aliases = ["sign", "esign", "eeditsign"]
+status = "todo"
+weight = 1
+notes = "Edits a sign in the world."
+
+[[topic]]
+id = "cmd.items.skull"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/skull"
+aliases = ["eskull", "playerskull", "eplayerskull", "head", "ehead"]
+status = "todo"
+weight = 2
+notes = "Set the owner of a player skull"
+
+[[topic]]
+id = "cmd.workstations.smithingtable"
+kind = "command"
+category = "workstations"
+module = "Essentials"
+upstream = "/smithingtable"
+aliases = ["esmithingtable", "smithtable", "esmithtable"]
+status = "todo"
+weight = 1
+notes = "Opens up a smithing table."
+
+[[topic]]
+id = "cmd.moderation.socialspy"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/socialspy"
+aliases = ["esocialspy"]
+status = "todo"
+weight = 2
+notes = "Toggles if you can see msg/mail commands in chat."
+
+[[topic]]
+id = "cmd.world.spawner"
+kind = "command"
+category = "world"
+module = "Essentials"
+upstream = "/spawner"
+aliases = ["changems", "echangems", "espawner", "mobspawner", "emobspawner"]
+status = "todo"
+weight = 1
+notes = "Change the mob type of a spawner."
+
+[[topic]]
+id = "cmd.world.spawnmob"
+kind = "command"
+category = "world"
+module = "Essentials"
+upstream = "/spawnmob"
+aliases = ["mob", "emob", "spawnentity", "espawnentity", "espawnmob"]
+status = "todo"
+weight = 1
+notes = "Spawns a mob."
+
+[[topic]]
+id = "cmd.player.speed"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/speed"
+aliases = ["flyspeed", "eflyspeed", "fspeed", "efspeed", "espeed", "walkspeed", "ewalkspeed", "wspeed", "ewspeed"]
+status = "todo"
+weight = 3
+notes = "Change your speed limits."
+
+[[topic]]
+id = "cmd.workstations.stonecutter"
+kind = "command"
+category = "workstations"
+module = "Essentials"
+upstream = "/stonecutter"
+aliases = ["estonecutter"]
+status = "todo"
+weight = 1
+notes = "Opens up a stonecutter."
+
+[[topic]]
+id = "cmd.moderation.sudo"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/sudo"
+aliases = ["esudo"]
+status = "todo"
+weight = 2
+notes = "Make another user perform a command."
+
+[[topic]]
+id = "cmd.player.suicide"
+kind = "command"
+category = "player"
+module = "Essentials"
+upstream = "/suicide"
+aliases = ["esuicide"]
+status = "todo"
+weight = 2
+notes = "Causes you to perish."
+
+[[topic]]
+id = "cmd.moderation.tempban"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/tempban"
+aliases = ["etempban"]
+status = "done"
+tests = ["mute_jail_tempban_and_kick_lifecycle"]
+weight = 3
+notes = "Temporary ban a user."
+
+[[topic]]
+id = "cmd.moderation.tempbanip"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/tempbanip"
+aliases = ["etempbanip"]
+status = "todo"
+weight = 2
+notes = "Temporarily ban an IP Address."
+
+[[topic]]
+id = "cmd.world.thunder"
+kind = "command"
+category = "world"
+module = "Essentials"
+upstream = "/thunder"
+aliases = ["ethunder"]
+status = "todo"
+weight = 1
+notes = "Enable/disable thunder."
+
+[[topic]]
+id = "cmd.world.time"
+kind = "command"
+category = "world"
+module = "Essentials"
+upstream = "/time"
+aliases = ["day", "eday", "night", "enight", "etime"]
+status = "todo"
+weight = 3
+notes = "Display/Change the world time. Defaults to current world."
+
+[[topic]]
+id = "cmd.moderation.togglejail"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/togglejail"
+aliases = ["jail", "ejail", "tjail", "etjail", "etogglejail", "unjail", "eunjail"]
+status = "done"
+tests = ["mute_jail_tempban_and_kick_lifecycle"]
+weight = 3
+notes = "Jails/Unjails a player, TPs them to the jail specified."
+
+[[topic]]
+id = "cmd.teleport.top"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/top"
+aliases = ["etop"]
+status = "done"
+tests = ["back_safe_tp_and_direct_navigation_commands"]
+weight = 2
+notes = "Teleport to the highest block at your current position."
+
+[[topic]]
+id = "cmd.teleport.tp"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tp"
+aliases = ["tele", "etele", "teleport", "eteleport", "etp", "tp2p", "etp2p"]
+status = "done"
+tests = ["tpa_tpahere_tpaccept_tpdeny_tpacancel_tpauto_tptoggle_and_expiry"]
+weight = 3
+notes = "Teleport to a player."
+
+[[topic]]
+id = "cmd.teleport.tpa"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tpa"
+aliases = ["call", "ecall", "etpa", "tpask", "etpask"]
+status = "done"
+tests = ["tpa_tpahere_tpaccept_tpdeny_tpacancel_tpauto_tptoggle_and_expiry"]
+weight = 3
+notes = "Request to teleport to the specified player."
+
+[[topic]]
+id = "cmd.teleport.tpaall"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tpaall"
+aliases = ["etpaall"]
+status = "done"
+tests = ["tpa_tpahere_tpaccept_tpdeny_tpacancel_tpauto_tptoggle_and_expiry"]
+weight = 2
+notes = "Requests all players online to teleport to you."
+
+[[topic]]
+id = "cmd.teleport.tpaccept"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tpaccept"
+aliases = ["etpaccept", "tpyes", "etpyes"]
+status = "done"
+tests = ["tpa_tpahere_tpaccept_tpdeny_tpacancel_tpauto_tptoggle_and_expiry"]
+weight = 3
+notes = "Accepts teleport requests."
+
+[[topic]]
+id = "cmd.teleport.tpahere"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tpahere"
+aliases = ["etpahere"]
+status = "done"
+tests = ["tpa_tpahere_tpaccept_tpdeny_tpacancel_tpauto_tptoggle_and_expiry"]
+weight = 3
+notes = "Request that the specified player teleport to you."
+
+[[topic]]
+id = "cmd.teleport.tpall"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tpall"
+aliases = ["etpall"]
+status = "done"
+tests = ["back_safe_tp_and_direct_navigation_commands"]
+weight = 2
+notes = "Teleport all online players to another player."
+
+[[topic]]
+id = "cmd.teleport.tpauto"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tpauto"
+aliases = ["etpauto"]
+status = "done"
+tests = ["tpa_tpahere_tpaccept_tpdeny_tpacancel_tpauto_tptoggle_and_expiry"]
+weight = 2
+notes = "Automatically accept teleportation requests."
+
+[[topic]]
+id = "cmd.teleport.tpacancel"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tpacancel"
+aliases = ["etpacancel"]
+status = "done"
+tests = ["tpa_tpahere_tpaccept_tpdeny_tpacancel_tpauto_tptoggle_and_expiry"]
+weight = 2
+notes = "Cancel all outstanding teleport requests. Specify [player] to cancel requests with them."
+
+[[topic]]
+id = "cmd.teleport.tpdeny"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tpdeny"
+aliases = ["etpdeny", "tpno", "etpno"]
+status = "done"
+tests = ["tpa_tpahere_tpaccept_tpdeny_tpacancel_tpauto_tptoggle_and_expiry"]
+weight = 3
+notes = "Rejects teleport requests."
+
+[[topic]]
+id = "cmd.teleport.tphere"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tphere"
+aliases = ["s", "etphere"]
+status = "todo"
+weight = 3
+notes = "Teleport a player to you."
+
+[[topic]]
+id = "cmd.teleport.tpo"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tpo"
+aliases = ["etpo"]
+status = "done"
+tests = ["tpa_tpahere_tpaccept_tpdeny_tpacancel_tpauto_tptoggle_and_expiry"]
+weight = 2
+notes = "Teleport override for tptoggle."
+
+[[topic]]
+id = "cmd.teleport.tpohere"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tpohere"
+aliases = ["etpohere"]
+status = "todo"
+weight = 2
+notes = "Teleport here override for tptoggle."
+
+[[topic]]
+id = "cmd.teleport.tppos"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tppos"
+aliases = ["etppos"]
+status = "done"
+tests = ["back_safe_tp_and_direct_navigation_commands"]
+weight = 2
+notes = "Teleport to coordinates."
+
+[[topic]]
+id = "cmd.teleport.tpr"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tpr"
+aliases = ["etpr", "tprandom", "etprandom"]
+status = "done"
+tests = ["back_safe_tp_and_direct_navigation_commands"]
+weight = 2
+notes = "Teleport randomly."
+
+[[topic]]
+id = "cmd.teleport.tptoggle"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/tptoggle"
+aliases = ["etptoggle"]
+status = "done"
+tests = ["tpa_tpahere_tpaccept_tpdeny_tpacancel_tpauto_tptoggle_and_expiry"]
+weight = 2
+notes = "Blocks all forms of teleportation."
+
+[[topic]]
+id = "cmd.world.tree"
+kind = "command"
+category = "world"
+module = "Essentials"
+upstream = "/tree"
+aliases = ["etree"]
+status = "todo"
+weight = 1
+notes = "Spawn a tree where you are looking."
+
+[[topic]]
+id = "cmd.moderation.unban"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/unban"
+aliases = ["pardon", "eunban", "epardon"]
+status = "done"
+tests = ["mute_jail_tempban_and_kick_lifecycle"]
+weight = 3
+notes = "Unbans the specified player."
+
+[[topic]]
+id = "cmd.moderation.unbanip"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/unbanip"
+aliases = ["eunbanip", "pardonip", "epardonip"]
+status = "todo"
+weight = 2
+notes = "Unbans the specified IP address."
+
+[[topic]]
+id = "cmd.items.unlimited"
+kind = "command"
+category = "items"
+module = "Essentials"
+upstream = "/unlimited"
+aliases = ["eunlimited", "ul", "unl", "eul", "eunl"]
+status = "todo"
+weight = 2
+notes = "Allows the unlimited placing of items."
+
+[[topic]]
+id = "cmd.moderation.vanish"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/vanish"
+aliases = ["v", "ev", "evanish"]
+status = "done"
+tests = ["vanish_god_fly_heal_and_feed_states"]
+weight = 3
+notes = "Hide yourself from other players."
+
+[[topic]]
+id = "cmd.warps.warp"
+kind = "command"
+category = "warps"
+module = "Essentials"
+upstream = "/warp"
+aliases = ["ewarp", "warps", "ewarps"]
+status = "done"
+tests = ["warps_crud_info_permissions_and_cost"]
+weight = 3
+notes = "List all warps or warp to the specified location."
+
+[[topic]]
+id = "cmd.warps.warpinfo"
+kind = "command"
+category = "warps"
+module = "Essentials"
+upstream = "/warpinfo"
+aliases = ["ewarpinfo"]
+status = "done"
+tests = ["warps_crud_info_permissions_and_cost"]
+weight = 2
+notes = "Finds location information for a specified warp."
+
+[[topic]]
+id = "cmd.world.weather"
+kind = "command"
+category = "world"
+module = "Essentials"
+upstream = "/weather"
+aliases = ["rain", "erain", "sky", "esky", "storm", "estorm", "sun", "esun", "eweather"]
+status = "todo"
+weight = 3
+notes = "Sets the weather."
+
+[[topic]]
+id = "cmd.moderation.whois"
+kind = "command"
+category = "moderation"
+module = "Essentials"
+upstream = "/whois"
+aliases = ["ewhois"]
+status = "todo"
+weight = 2
+notes = "Determine basic information about the specified player."
+
+[[topic]]
+id = "cmd.workstations.workbench"
+kind = "command"
+category = "workstations"
+module = "Essentials"
+upstream = "/workbench"
+aliases = ["craft", "ecraft", "wb", "ewb", "wbench", "ewbench", "eworkbench"]
+status = "todo"
+weight = 1
+notes = "Opens up a workbench."
+
+[[topic]]
+id = "cmd.teleport.world"
+kind = "command"
+category = "teleport"
+module = "Essentials"
+upstream = "/world"
+aliases = ["eworld"]
+status = "done"
+tests = ["back_safe_tp_and_direct_navigation_commands"]
+weight = 2
+notes = "Switch between worlds."
+
+[[topic]]
+id = "cmd.economy.worth"
+kind = "command"
+category = "economy"
+module = "Essentials"
+upstream = "/worth"
+aliases = ["eprice", "price", "eworth"]
+status = "todo"
+weight = 2
+notes = "Calculates the worth of items in hand or as specified."
+
+[[topic]]
+id = "cmd.spawn.setspawn"
+kind = "command"
+category = "spawn"
+module = "EssentialsSpawn"
+upstream = "/setspawn"
+aliases = ["esetspawn"]
+status = "done"
+tests = ["spawn_groups_and_default_fallback"]
+weight = 3
+notes = "Sets the spawn point to your current position."
+
+[[topic]]
+id = "cmd.spawn.spawn"
+kind = "command"
+category = "spawn"
+module = "EssentialsSpawn"
+upstream = "/spawn"
+aliases = ["espawn"]
+status = "done"
+tests = ["spawn_groups_and_default_fallback"]
+weight = 3
+notes = "Teleports to the spawn point."
+
+[[topic]]
+id = "cmd.chat.toggleshout"
+kind = "command"
+category = "chat"
+module = "EssentialsChat"
+upstream = "/toggleshout"
+aliases = ["etoggleshout"]
+status = "todo"
+weight = 2
+notes = "Toggles whether you are talking in shout mode"
+
+[[topic]]
+id = "sign.anvil"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[anvil]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [anvil] sign."
+
+[[topic]]
+id = "sign.balance"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[balance]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [balance] sign."
+
+[[topic]]
+id = "sign.buy"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[buy]"
+aliases = []
+status = "done"
+tests = ["interactive_sign_parsing_and_dispatch"]
+weight = 2
+notes = "Interactive EssentialsX [buy] sign."
+
+[[topic]]
+id = "sign.cartography"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[cartography]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [cartography] sign."
+
+[[topic]]
+id = "sign.disposal"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[disposal]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [disposal] sign."
+
+[[topic]]
+id = "sign.enchant"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[enchant]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [enchant] sign."
+
+[[topic]]
+id = "sign.free"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[free]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [free] sign."
+
+[[topic]]
+id = "sign.gamemode"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[gamemode]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [gamemode] sign."
+
+[[topic]]
+id = "sign.grindstone"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[grindstone]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [grindstone] sign."
+
+[[topic]]
+id = "sign.heal"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[heal]"
+aliases = []
+status = "done"
+tests = ["interactive_sign_parsing_and_dispatch"]
+weight = 2
+notes = "Interactive EssentialsX [heal] sign."
+
+[[topic]]
+id = "sign.info"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[info]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [info] sign."
+
+[[topic]]
+id = "sign.kit"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[kit]"
+aliases = []
+status = "done"
+tests = ["interactive_sign_parsing_and_dispatch"]
+weight = 2
+notes = "Interactive EssentialsX [kit] sign."
+
+[[topic]]
+id = "sign.loom"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[loom]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [loom] sign."
+
+[[topic]]
+id = "sign.mail"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[mail]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [mail] sign."
+
+[[topic]]
+id = "sign.randomteleport"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[randomteleport]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [randomteleport] sign."
+
+[[topic]]
+id = "sign.repair"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[repair]"
+aliases = []
+status = "done"
+tests = ["interactive_sign_parsing_and_dispatch"]
+weight = 2
+notes = "Interactive EssentialsX [repair] sign."
+
+[[topic]]
+id = "sign.sell"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[sell]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [sell] sign."
+
+[[topic]]
+id = "sign.smithing"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[smithing]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [smithing] sign."
+
+[[topic]]
+id = "sign.spawnmob"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[spawnmob]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [spawnmob] sign."
+
+[[topic]]
+id = "sign.time"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[time]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [time] sign."
+
+[[topic]]
+id = "sign.trade"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[trade]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [trade] sign."
+
+[[topic]]
+id = "sign.warp"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[warp]"
+aliases = []
+status = "done"
+tests = ["interactive_sign_parsing_and_dispatch"]
+weight = 2
+notes = "Interactive EssentialsX [warp] sign."
+
+[[topic]]
+id = "sign.weather"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[weather]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [weather] sign."
+
+[[topic]]
+id = "sign.workbench"
+kind = "sign"
+category = "signs"
+module = "Essentials"
+upstream = "[workbench]"
+aliases = []
+status = "todo"
+weight = 2
+notes = "Interactive EssentialsX [workbench] sign."
+
+[[topic]]
+id = "sys.core.config"
+kind = "subsystem"
+category = "config"
+module = "Core"
+upstream = "config.yml / settings loader & hot reload"
+aliases = []
+status = "todo"
+weight = 3
+notes = "Core configuration schema, defaults, reload, and validation."
+
+[[topic]]
+id = "sys.core.messages"
+kind = "subsystem"
+category = "config"
+module = "Core"
+upstream = "messages / i18n formatting"
+aliases = []
+status = "todo"
+weight = 3
+notes = "Localized message catalog, placeholder substitution, legacy color/hex formatting."
+
+[[topic]]
+id = "sys.core.userdata"
+kind = "subsystem"
+category = "config"
+module = "Core"
+upstream = "userdata persistence (homes, money, mute, jail, mail, timestamps)"
+aliases = []
+status = "todo"
+weight = 3
+notes = "Per-player persistent storage, offline lookup by UUID/username."
+
+[[topic]]
+id = "sys.core.permissions"
+kind = "subsystem"
+category = "config"
+module = "Core"
+upstream = "permission node resolver & wildcards"
+aliases = []
+status = "todo"
+weight = 3
+notes = "Permission checks, group limits (sethome.multiple, kits, signs, chat colors)."
+
+[[topic]]
+id = "sys.economy.vault_bridge"
+kind = "subsystem"
+category = "economy"
+module = "Core"
+upstream = "Vault Economy provider bridge"
+aliases = []
+status = "done"
+tests = ["economy_ledger_and_vault_bridge_registration", "vault_backed_bal_pay_eco_and_baltop"]
+weight = 3
+notes = "Adapter implementing sunrise-vault Economy trait backed by EssentialsX ledger."
+
+[[topic]]
+id = "sys.economy.ledger"
+kind = "subsystem"
+category = "economy"
+module = "Core"
+upstream = "BigDecimal/i64 currency ledger, min/max balance, starting balance, command costs"
+aliases = []
+status = "done"
+tests = ["economy_ledger_and_vault_bridge_registration", "vault_backed_bal_pay_eco_and_baltop"]
+weight = 3
+notes = "Atomic balance updates, offline accounts, baltop cache, transaction hooks."
+
+[[topic]]
+id = "sys.teleport.engine"
+kind = "subsystem"
+category = "teleport"
+module = "Core"
+upstream = "Warmup delay, cancel-on-move, cooldown, safe-teleport, back-on-death"
+aliases = []
+status = "done"
+tests = ["teleport_warmup_cancel_on_move_and_cooldown", "back_safe_tp_and_direct_navigation_commands"]
+weight = 3
+notes = "Shared teleportation pipeline used by home/warp/spawn/tpa/back/tppos."
+
+[[topic]]
+id = "sys.chat.formatter"
+kind = "subsystem"
+category = "chat"
+module = "Core"
+upstream = "EssentialsChat format templates, local/shout radius, nickname prefix"
+aliases = []
+status = "done"
+tests = ["nick_msg_reply_ignore_and_afk_flows"]
+weight = 3
+notes = "Group/world chat formatting, color/magic/hex permission gating."
+
+[[topic]]
+id = "sys.moderation.enforcement"
+kind = "subsystem"
+category = "moderation"
+module = "Core"
+upstream = "Mute/jail/ban/tempban/banip/AFK/vanish runtime enforcement hooks"
+aliases = []
+status = "done"
+tests = ["mute_jail_tempban_and_kick_lifecycle"]
+weight = 3
+notes = "Chat suppression on mute, command/move blocking on jail, login rejection on ban."
+
+[[topic]]
+id = "sys.kits.cooldowns"
+kind = "subsystem"
+category = "kits"
+module = "Core"
+upstream = "Kit cooldown persistence, newbie kit on first join, sign/command parity"
+aliases = []
+status = "done"
+tests = ["kits_create_claim_cooldowns_and_onetime"]
+weight = 2
+notes = "Per-player kit timestamps, delay enforcement, one-time kits."
+
+[[topic]]
+id = "sys.signs.framework"
+kind = "subsystem"
+category = "signs"
+module = "Core"
+upstream = "EssentialsSign parser, [Tag] validation, permission/cost/trade execution, SignProtection"
+aliases = []
+status = "done"
+tests = ["interactive_sign_parsing_and_dispatch"]
+weight = 2
+notes = "Sign creation/use/break lifecycle shared across all 24 sign types."

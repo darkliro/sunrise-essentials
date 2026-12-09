@@ -1,0 +1,17 @@
+[package]
+name = "sunrise-essentials"
+version = "0.1.0"
+edition = "2024"
+license = "PolyForm-Shield-1.0.0"
+rust-version = "1.95"
+description = "First-party, modular EssentialsX-parity engine for Sunrise servers"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+sunrise-vault = { path = "../sunrise-vault" }
+thiserror = "2"
+toml = "0.8"
+uuid = { version = "1", features = ["serde"] }
+
+[dev-dependencies]
+tempfile = "3"
