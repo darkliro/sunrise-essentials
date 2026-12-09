@@ -73,6 +73,7 @@ pub mod kits;
 pub mod messages;
 pub mod moderation;
 pub mod permissions;
+pub mod sdk_bridge;
 pub mod signs;
 pub mod spawn;
 pub mod teleport;
@@ -80,3 +81,10 @@ pub mod userdata;
 pub mod utility;
 pub mod vault_bridge;
 pub mod warps;
+
+pub use sdk_bridge::{
+    SdkComponent, SdkFeedbackEvent, SdkFeedbackSink, SdkRecordingFeedbackSink, SdkScheduler,
+    SdkTaskHandle, SdkTaskId, SdkTaskSchedule, SdkTestScheduler, SdkTitle, from_sdk_component,
+    schedule_delayed_action, send_action_bar_feedback, send_title_feedback, to_sdk_component,
+};
+pub use sunrise_plugin_sdk as sdk;
