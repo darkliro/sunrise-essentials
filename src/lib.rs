@@ -74,6 +74,7 @@ pub mod messages;
 pub mod moderation;
 pub mod permissions;
 pub mod sdk_bridge;
+pub mod sdk_plugin;
 pub mod signs;
 pub mod spawn;
 pub mod teleport;
@@ -87,4 +88,5 @@ pub use sdk_bridge::{
     SdkTaskHandle, SdkTaskId, SdkTaskSchedule, SdkTestScheduler, SdkTitle, from_sdk_component,
     schedule_delayed_action, send_action_bar_feedback, send_title_feedback, to_sdk_component,
 };
+pub use sdk_plugin::{EssentialsPlugin, EssentialsService};
 pub use sunrise_plugin_sdk as sdk;

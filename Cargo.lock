@@ -237,7 +237,7 @@ dependencies = [
 
 [[package]]
 name = "sunrise-plugin-sdk"
-version = "0.2.0"
+version = "3.3.0"
 dependencies = [
  "serde",
 ]
@@ -247,6 +247,7 @@ name = "sunrise-vault"
 version = "0.1.0"
 dependencies = [
  "serde",
+ "sunrise-plugin-sdk",
  "uuid",
 ]
 

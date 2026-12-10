@@ -8,7 +8,7 @@ description = "First-party, modular EssentialsX-parity engine for Sunrise server
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
-sunrise-plugin-sdk = { path = "../sunrise-plugin-sdk", features = ["serde"] }
+sunrise-plugin-sdk = { path = "../sunrise-plugin-sdk", version = "3.3.0", features = ["serde"] }
 sunrise-vault = { path = "../sunrise-vault" }
 thiserror = "2"
 toml = "0.8"
