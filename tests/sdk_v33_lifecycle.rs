@@ -364,3 +364,30 @@ fn fresh_data_dir_boots_without_persisted_files() -> SdkResult<()> {
     manager.disable_all(&mut host)?;
     Ok(())
 }
+
+#[test]
+fn vault_registry_binding_follows_plugin_lifecycle() -> SdkResult<()> {
+    use std::sync::Arc;
+
+    use sunrise_vault::VaultRegistry;
+
+    let data_dir = tempfile::tempdir().expect("temporary data directory");
+    let registry = Arc::new(VaultRegistry::new());
+    let mut host = LiveServerHost::new();
+    host.server_mut().set_data_dir(data_dir.path());
+    host.plugin_context("test-host")
+        .register_service(Arc::clone(&registry))?;
+
+    let mut manager = PluginManager::new();
+    manager.register(Box::new(EssentialsPlugin::new()))?;
+    manager.enable_all(&mut host)?;
+    let provider = match registry.economy() {
+        Some(provider) => provider,
+        None => panic!("essentials should register a vault economy provider"),
+    };
+    assert_eq!(provider.name(), "SunriseEssentials");
+
+    manager.disable_all(&mut host)?;
+    assert!(registry.economy().is_none());
+    Ok(())
+}

@@ -2,7 +2,7 @@
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{Arc, Mutex, MutexGuard, RwLock, RwLockReadGuard, RwLockWriteGuard};
 
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -23,6 +23,7 @@ use sunrise_plugin_sdk::plugin::{CommandResult, PluginMeta};
 use sunrise_plugin_sdk::server::ServerContext;
 use sunrise_plugin_sdk::spatial::Location as SdkLocation;
 use sunrise_plugin_sdk::world_services::GameMode as SdkGameMode;
+use sunrise_vault::{Economy as VaultEconomy, ServicePriority, VaultRegistry};
 
 use crate::chat::ChatService;
 use crate::config::EssentialsConfig;
@@ -37,6 +38,7 @@ use crate::teleport::{
     TeleportOutcome, TpaDispatch, TpaKind,
 };
 use crate::utility::{GameMode, RepairScope, SpeedKind, TimeValue, UtilityService, Weather};
+use crate::vault_bridge::VaultEconomyBridge;
 use crate::warps::WarpStore;
 use crate::{
     EssentialsError, Location, MoneyCents, PlayerId, Result, from_sdk_player_id, to_sdk_player_id,
@@ -58,7 +60,6 @@ const SPAWNS_FILE: &str = "spawns.json";
 #[derive(Debug, Default)]
 struct EssentialsState {
     config: EssentialsConfig,
-    economy: EconomyLedger,
     homes: HomeStore,
     warps: WarpStore,
     spawns: SpawnStore,
@@ -77,6 +78,7 @@ struct EssentialsState {
 #[derive(Clone, Debug, Default)]
 pub struct EssentialsService {
     state: Arc<Mutex<EssentialsState>>,
+    economy: Arc<RwLock<EconomyLedger>>,
 }
 
 impl EssentialsService {
@@ -90,16 +92,32 @@ impl EssentialsService {
             .unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 
+    fn read_economy(&self) -> RwLockReadGuard<'_, EconomyLedger> {
+        self.economy
+            .read()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
+    fn write_economy(&self) -> RwLockWriteGuard<'_, EconomyLedger> {
+        self.economy
+            .write()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
+    pub fn economy_ledger(&self) -> Arc<RwLock<EconomyLedger>> {
+        Arc::clone(&self.economy)
+    }
+
     pub fn balance(&self, player: PlayerId) -> MoneyCents {
-        self.lock().economy.balance(player)
+        self.read_economy().balance(player)
     }
 
     pub fn deposit(&self, player: PlayerId, amount: MoneyCents) -> Result<MoneyCents> {
-        self.lock().economy.deposit(player, amount)
+        self.write_economy().deposit(player, amount)
     }
 
     pub fn withdraw(&self, player: PlayerId, amount: MoneyCents) -> Result<MoneyCents> {
-        self.lock().economy.withdraw(player, amount)
+        self.write_economy().withdraw(player, amount)
     }
 
     pub fn home_count(&self, player: PlayerId) -> usize {
@@ -134,13 +152,14 @@ impl EssentialsService {
                 dir.display()
             ))
         })?;
+        let mut loaded_economy = None;
+        load_into::<EconomyLedger>(dir, ECONOMY_FILE, logger, |economy| {
+            loaded_economy = Some(economy);
+        });
         let mut state = self.lock();
         state.data_dir = Some(dir.to_path_buf());
         load_into::<EssentialsConfig>(dir, CONFIG_FILE, logger, |config| {
             state.config = config;
-        });
-        load_into::<EconomyLedger>(dir, ECONOMY_FILE, logger, |economy| {
-            state.economy = economy;
         });
         load_into::<HomeStore>(dir, HOMES_FILE, logger, |homes| {
             state.homes = homes;
@@ -151,6 +170,10 @@ impl EssentialsService {
         load_into::<SpawnStore>(dir, SPAWNS_FILE, logger, |spawns| {
             state.spawns = spawns;
         });
+        drop(state);
+        if let Some(economy) = loaded_economy {
+            *self.write_economy() = economy;
+        }
         Ok(())
     }
 
@@ -160,7 +183,7 @@ impl EssentialsService {
             return Ok(());
         };
         write_state(dir, CONFIG_FILE, &state.config)?;
-        write_state(dir, ECONOMY_FILE, &state.economy)?;
+        write_state(dir, ECONOMY_FILE, &*self.read_economy())?;
         write_state(dir, HOMES_FILE, &state.homes)?;
         write_state(dir, WARPS_FILE, &state.warps)?;
         write_state(dir, SPAWNS_FILE, &state.spawns)?;
@@ -184,7 +207,7 @@ impl EssentialsService {
         let player = from_sdk_player_id(player);
         state.online.insert(player);
         state.joins = state.joins.saturating_add(1);
-        state.economy.create_account(player);
+        self.write_economy().create_account(player);
     }
 
     fn on_quit(&self, player: SdkPlayerId) {
@@ -233,6 +256,12 @@ impl Plugin for EssentialsPlugin {
             .map_err(|error| sunrise_plugin_sdk::error::SdkError::PluginError(error.to_string()))?;
         ctx.register_service(Arc::new(self.service.clone()))?;
 
+        if let Some(registry) = ctx.server().services().get::<VaultRegistry>() {
+            let bridge: Arc<dyn VaultEconomy> =
+                Arc::new(VaultEconomyBridge::new(self.service.economy_ledger()));
+            registry.register_economy(PLUGIN_NAME, ServicePriority::Normal, bridge);
+        }
+
         let join_service = self.service.clone();
         ctx.subscribe::<PlayerJoinEvent>(EventPriority::Normal, move |event, _server| {
             join_service.on_join(event.player);
@@ -247,6 +276,9 @@ impl Plugin for EssentialsPlugin {
     }
 
     fn on_disable(&mut self, ctx: &mut PluginContext<'_>) -> SdkResult<()> {
+        if let Some(registry) = ctx.server().services().get::<VaultRegistry>() {
+            registry.unregister_economy(PLUGIN_NAME);
+        }
         if let Err(error) = self.service.save() {
             ctx.logger().warn(PLUGIN_NAME, &error.to_string());
         }
@@ -2362,12 +2394,11 @@ fn handle_balancetop(
         Err(result) => return result,
     };
     let entries = {
-        let state = service.lock();
-        state
-            .economy
+        let economy = service.read_economy();
+        economy
             .cmd_baltop(page, 10)
             .into_iter()
-            .map(|entry| (entry.player, state.economy.format_money(entry.balance)))
+            .map(|entry| (entry.player, economy.format_money(entry.balance)))
             .collect::<Vec<_>>()
     };
     if entries.is_empty() {
@@ -2419,13 +2450,13 @@ fn handle_eco(
         Ok(service) => service,
         Err(result) => return result,
     };
-    let result = service.lock().economy.cmd_eco(action, target, amount);
+    let result = service.write_economy().cmd_eco(action, target, amount);
     match result {
         Ok(balance) => {
             if let Err(err) = service.save() {
                 return fail(err);
             }
-            let formatted = service.lock().economy.format_money(balance);
+            let formatted = service.read_economy().format_money(balance);
             let message = format!("Balance of {name} is now {formatted}.");
             sink.send_message(&message);
             CommandResult::Ok(Some(message))
@@ -2729,8 +2760,8 @@ fn handle_balance(
         Err(result) => return result,
     };
     let formatted = {
-        let state = service.lock();
-        state.economy.format_money(state.economy.balance(target))
+        let economy = service.read_economy();
+        economy.format_money(economy.balance(target))
     };
     let message = format!("{} has {formatted}.", target_name(ctx, target));
     sink.send_message(&message);
@@ -2764,10 +2795,10 @@ fn handle_pay(
         Err(result) => return result,
     };
     let result = {
-        let mut state = service.lock();
-        let result = state.economy.cmd_pay(sender, target, amount);
-        result
-            .map(|(sender_balance, _)| (sender_balance, state.economy.format_money(sender_balance)))
+        let mut economy = service.write_economy();
+        economy
+            .cmd_pay(sender, target, amount)
+            .map(|(sender_balance, _)| (sender_balance, economy.format_money(sender_balance)))
     };
     match result {
         Ok((_, formatted)) => {
