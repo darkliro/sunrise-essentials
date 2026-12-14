@@ -257,7 +257,7 @@ dependencies = [
 
 [[package]]
 name = "sunrise-plugin-sdk"
-version = "4.1.0"
+version = "5.0.0"
 dependencies = [
  "serde",
 ]

@@ -85,8 +85,9 @@ pub mod warps;
 
 pub use sdk_bridge::{
     SdkComponent, SdkFeedbackEvent, SdkFeedbackSink, SdkRecordingFeedbackSink, SdkScheduler,
-    SdkTaskHandle, SdkTaskId, SdkTaskSchedule, SdkTestScheduler, SdkTitle, from_sdk_component,
-    schedule_delayed_action, send_action_bar_feedback, send_title_feedback, to_sdk_component,
+    SdkSchedulerOwner, SdkTaskHandle, SdkTaskId, SdkTaskSchedule, SdkTestScheduler, SdkTitle,
+    from_sdk_component, schedule_delayed_action, send_action_bar_feedback, send_title_feedback,
+    to_sdk_component,
 };
 pub use sdk_plugin::{EssentialsPlugin, EssentialsService};
 pub use sunrise_plugin_sdk as sdk;

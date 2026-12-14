@@ -1,4 +1,4 @@
-//! `sunrise-plugin-sdk` v4.1.0 plugin surface for the Essentials engine.
+//! `sunrise-plugin-sdk` plugin surface for the Essentials engine.
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -232,7 +232,7 @@ impl Default for EssentialsPlugin {
 impl EssentialsPlugin {
     pub fn new() -> Self {
         let mut meta = PluginMeta::new(PLUGIN_NAME, env!("CARGO_PKG_VERSION"))
-            .with_api_version(ApiVersion::new(4, 1));
+            .with_api_version(ApiVersion::new(5, 0));
         meta.soft_depends.push(VAULT_SOFT_DEPENDENCY.to_owned());
         Self {
             meta,
@@ -3287,4 +3287,17 @@ fn now_secs() -> u64 {
 
 fn fail(err: EssentialsError) -> CommandResult {
     CommandResult::Error(err.to_string())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_plugin_declares_the_v50_api() {
+        let plugin = EssentialsPlugin::new();
+        let meta = plugin.meta();
+        assert_eq!(meta.name, PLUGIN_NAME);
+        assert_eq!(meta.api_version, Some(ApiVersion::new(5, 0)));
+    }
 }

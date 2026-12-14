@@ -7,8 +7,8 @@ pub use sunrise_plugin_sdk::feedback::{
     RecordingFeedbackSink as SdkRecordingFeedbackSink, Title as SdkTitle,
 };
 pub use sunrise_plugin_sdk::scheduler::{
-    Scheduler as SdkScheduler, TaskHandle as SdkTaskHandle, TaskId as SdkTaskId,
-    TaskSchedule as SdkTaskSchedule, TestScheduler as SdkTestScheduler,
+    Scheduler as SdkScheduler, SchedulerOwner as SdkSchedulerOwner, TaskHandle as SdkTaskHandle,
+    TaskId as SdkTaskId, TaskSchedule as SdkTaskSchedule, TestScheduler as SdkTestScheduler,
 };
 
 /// Convert a legacy `&`/`§` formatted string into an SDK [`SdkComponent`].
@@ -48,8 +48,12 @@ pub fn send_title_feedback<S: SdkFeedbackSink>(
 }
 
 /// Schedule a delayed action (e.g. teleport warmup) on an SDK [`SdkScheduler`].
+///
+/// The owner token comes from the plugin context (`ctx.scheduler_owner()`): on 5.0 a scheduler
+/// only accepts tasks for the plugin that minted it.
 pub fn schedule_delayed_action<S, F>(
     scheduler: &mut S,
+    owner: SdkSchedulerOwner<'_>,
     delay_ticks: u64,
     action: F,
 ) -> sunrise_plugin_sdk::error::SdkResult<SdkTaskId>
@@ -62,7 +66,7 @@ where
     } else {
         SdkTaskSchedule::Delayed(delay_ticks)
     };
-    scheduler.schedule("sunrise-essentials", schedule, Box::new(action))
+    scheduler.schedule(owner, schedule, Box::new(action))
 }
 
 #[cfg(test)]
@@ -124,11 +128,14 @@ mod tests {
     #[test]
     fn delayed_action_runs_after_ticks_and_can_be_cancelled()
     -> std::result::Result<(), Box<dyn std::error::Error>> {
+        let mut host = sunrise_plugin_sdk::live_host::LiveServerHost::new();
+        let ctx = host.plugin_context("sunrise-essentials");
+        let owner = ctx.scheduler_owner();
         let mut scheduler = SdkTestScheduler::new();
         let executed = Arc::new(AtomicBool::new(false));
         let flag = Arc::clone(&executed);
 
-        let task_id = schedule_delayed_action(&mut scheduler, 3, move |_| {
+        let task_id = schedule_delayed_action(&mut scheduler, owner, 3, move |_| {
             flag.store(true, Ordering::SeqCst);
         })?;
         assert!(scheduler.is_scheduled(task_id));
@@ -142,10 +149,10 @@ mod tests {
 
         let cancelled_flag = Arc::new(AtomicBool::new(false));
         let flag2 = Arc::clone(&cancelled_flag);
-        let cancel_id = schedule_delayed_action(&mut scheduler, 2, move |_| {
+        let cancel_id = schedule_delayed_action(&mut scheduler, owner, 2, move |_| {
             flag2.store(true, Ordering::SeqCst);
         })?;
-        scheduler.cancel(cancel_id)?;
+        scheduler.cancel(owner, cancel_id)?;
         scheduler.tick();
         scheduler.tick();
         assert!(!cancelled_flag.load(Ordering::SeqCst));
