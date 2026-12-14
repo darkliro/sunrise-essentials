@@ -1,11 +1,11 @@
-//! End-to-end lifecycle test for `sunrise-essentials` as an SDK v3.3.0 plugin.
+//! End-to-end lifecycle test for `sunrise-essentials` as an SDK v4.1.0 plugin.
 
 use sunrise_essentials::kits::KitDelay;
 use sunrise_essentials::kits::KitItem;
 use sunrise_essentials::sdk_plugin::{EssentialsPlugin, EssentialsService};
 use sunrise_plugin_sdk::actor::{CommandActor, VecMessageSink};
 use sunrise_plugin_sdk::error::SdkResult;
-use sunrise_plugin_sdk::event::dispatch_event;
+use sunrise_plugin_sdk::event::dispatch_event_observe;
 use sunrise_plugin_sdk::events::player::{PlayerJoinEvent, PlayerQuitEvent};
 use sunrise_plugin_sdk::identity::{PlayerId, PlayerRef, WorldId};
 use sunrise_plugin_sdk::live_host::LiveServerHost;
@@ -98,14 +98,14 @@ fn essentials_plugin_boots_serves_commands_and_tears_down() -> SdkResult<()> {
     let (result, _) = dispatch(&mut host, &actor, "/feed");
     assert!(matches!(result, Ok(CommandResult::Ok(Some(_)))));
 
-    dispatch_event(
+    dispatch_event_observe(
         &mut host,
         &mut PlayerJoinEvent {
             player,
             join_message: None,
         },
     )?;
-    dispatch_event(
+    dispatch_event_observe(
         &mut host,
         &mut PlayerQuitEvent {
             player,

@@ -55,7 +55,7 @@ pub fn schedule_delayed_action<S, F>(
 ) -> sunrise_plugin_sdk::error::SdkResult<SdkTaskId>
 where
     S: SdkScheduler,
-    F: FnMut(&mut SdkTaskHandle) + Send + 'static,
+    F: FnMut(&mut SdkTaskHandle) + Send + Sync + 'static,
 {
     let schedule = if delay_ticks == 0 {
         SdkTaskSchedule::Immediate
