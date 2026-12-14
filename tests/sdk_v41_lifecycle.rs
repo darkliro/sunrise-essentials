@@ -1,4 +1,4 @@
-//! End-to-end lifecycle test for `sunrise-essentials` as an SDK v4.1.0 plugin.
+//! End-to-end lifecycle test for `sunrise-essentials` as a `sunrise-plugin-sdk` plugin.
 
 use sunrise_essentials::kits::KitDelay;
 use sunrise_essentials::kits::KitItem;
