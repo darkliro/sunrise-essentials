@@ -130,12 +130,12 @@ mod tests {
     -> std::result::Result<(), Box<dyn std::error::Error>> {
         let mut host = sunrise_plugin_sdk::live_host::LiveServerHost::new();
         let ctx = host.plugin_context("sunrise-essentials");
-        let owner = ctx.scheduler_owner();
         let mut scheduler = SdkTestScheduler::new();
         let executed = Arc::new(AtomicBool::new(false));
         let flag = Arc::clone(&executed);
 
-        let task_id = schedule_delayed_action(&mut scheduler, owner, 3, move |_| {
+        // A token is minted per call site, so nothing here depends on it being `Copy`.
+        let task_id = schedule_delayed_action(&mut scheduler, ctx.scheduler_owner(), 3, move |_| {
             flag.store(true, Ordering::SeqCst);
         })?;
         assert!(scheduler.is_scheduled(task_id));
@@ -149,10 +149,10 @@ mod tests {
 
         let cancelled_flag = Arc::new(AtomicBool::new(false));
         let flag2 = Arc::clone(&cancelled_flag);
-        let cancel_id = schedule_delayed_action(&mut scheduler, owner, 2, move |_| {
+        let cancel_id = schedule_delayed_action(&mut scheduler, ctx.scheduler_owner(), 2, move |_| {
             flag2.store(true, Ordering::SeqCst);
         })?;
-        scheduler.cancel(owner, cancel_id)?;
+        scheduler.cancel(ctx.scheduler_owner(), cancel_id)?;
         scheduler.tick();
         scheduler.tick();
         assert!(!cancelled_flag.load(Ordering::SeqCst));
