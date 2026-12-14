@@ -66,7 +66,7 @@ where
     } else {
         SdkTaskSchedule::Delayed(delay_ticks)
     };
-    scheduler.schedule(owner, schedule, Box::new(action))
+    scheduler.schedule_without_server(owner, schedule, Box::new(action))
 }
 
 #[cfg(test)]
