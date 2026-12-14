@@ -53,7 +53,7 @@ pub fn send_title_feedback<S: SdkFeedbackSink>(
 /// only accepts tasks for the plugin that minted it.
 pub fn schedule_delayed_action<S, F>(
     scheduler: &mut S,
-    owner: SdkSchedulerOwner<'_>,
+    owner: SdkSchedulerOwner,
     delay_ticks: u64,
     action: F,
 ) -> sunrise_plugin_sdk::error::SdkResult<SdkTaskId>
@@ -66,7 +66,7 @@ where
     } else {
         SdkTaskSchedule::Delayed(delay_ticks)
     };
-    scheduler.schedule_without_server(owner, schedule, Box::new(action))
+    scheduler.schedule_without_server(&owner, schedule, Box::new(action))
 }
 
 #[cfg(test)]
@@ -152,7 +152,7 @@ mod tests {
         let cancel_id = schedule_delayed_action(&mut scheduler, ctx.scheduler_owner(), 2, move |_| {
             flag2.store(true, Ordering::SeqCst);
         })?;
-        scheduler.cancel(ctx.scheduler_owner(), cancel_id)?;
+        scheduler.cancel(&ctx.scheduler_owner(), cancel_id)?;
         scheduler.tick();
         scheduler.tick();
         assert!(!cancelled_flag.load(Ordering::SeqCst));
