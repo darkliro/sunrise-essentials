@@ -43,7 +43,43 @@ pub struct KitDefinition {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct KitsService {
     kits: BTreeMap<String, KitDefinition>,
+    #[serde(with = "claims_serde")]
     claims: BTreeMap<(PlayerId, String), u64>,
+}
+
+mod claims_serde {
+    use std::collections::BTreeMap;
+
+    use serde::{Deserialize, Deserializer, Serializer, ser::SerializeSeq};
+
+    use crate::PlayerId;
+
+    pub fn serialize<S>(
+        claims: &BTreeMap<(PlayerId, String), u64>,
+        serializer: S,
+    ) -> Result<S::Ok, S::Error>
+    where
+        S: Serializer,
+    {
+        let mut seq = serializer.serialize_seq(Some(claims.len()))?;
+        for ((player, name), claimed_at) in claims {
+            seq.serialize_element(&(player, name, claimed_at))?;
+        }
+        seq.end()
+    }
+
+    pub fn deserialize<'de, D>(
+        deserializer: D,
+    ) -> Result<BTreeMap<(PlayerId, String), u64>, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        let entries = Vec::<(PlayerId, String, u64)>::deserialize(deserializer)?;
+        Ok(entries
+            .into_iter()
+            .map(|(player, name, claimed_at)| ((player, name), claimed_at))
+            .collect())
+    }
 }
 
 impl KitsService {

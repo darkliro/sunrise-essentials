@@ -15,6 +15,7 @@ use sunrise_plugin_sdk::environment::WeatherState;
 use sunrise_plugin_sdk::error::SdkResult;
 use sunrise_plugin_sdk::event::EventPriority;
 use sunrise_plugin_sdk::feedback::{Particle, Sound, SoundCategory};
+use sunrise_plugin_sdk::folia::FoliaTaskId;
 use sunrise_plugin_sdk::events::player::{PlayerJoinEvent, PlayerQuitEvent};
 use sunrise_plugin_sdk::identity::{PlayerId as SdkPlayerId, WorldId};
 use sunrise_plugin_sdk::inventory::{Inventory as SdkInventory, InventoryKind as SdkInventoryKind};
@@ -59,6 +60,9 @@ const ECONOMY_FILE: &str = "economy.json";
 const HOMES_FILE: &str = "homes.json";
 const WARPS_FILE: &str = "warps.json";
 const SPAWNS_FILE: &str = "spawns.json";
+const MODERATION_FILE: &str = "moderation.json";
+const KITS_FILE: &str = "kits.json";
+pub const AUTOSAVE_INTERVAL_TICKS: u64 = 6_000;
 
 #[derive(Debug, Default)]
 struct EssentialsState {
@@ -76,6 +80,8 @@ struct EssentialsState {
     quits: u64,
     data_dir: Option<PathBuf>,
     effect_owner: Option<EffectOwner>,
+    autosave_task: Option<FoliaTaskId>,
+    dirty: bool,
 }
 
 /// Shared Essentials core state exposed to other plugins through the service registry.
@@ -142,11 +148,19 @@ impl EssentialsService {
         delay: KitDelay,
         items: Vec<KitItem>,
     ) -> Result<KitDefinition> {
-        self.lock().kits.create_kit(name, delay, items)
+        let kit = self.lock().kits.create_kit(name, delay, items)?;
+        self.mark_dirty();
+        Ok(kit)
     }
 
     pub fn delete_kit(&self, name: &str) -> Result<KitDefinition> {
-        self.lock().kits.delete_kit(name)
+        let kit = self.lock().kits.delete_kit(name)?;
+        self.mark_dirty();
+        Ok(kit)
+    }
+
+    fn mark_dirty(&self) {
+        self.lock().dirty = true;
     }
 
     fn load_persisted(&self, dir: &Path, logger: &dyn PluginLogger) -> Result<()> {
@@ -174,6 +188,13 @@ impl EssentialsService {
         load_into::<SpawnStore>(dir, SPAWNS_FILE, logger, |spawns| {
             state.spawns = spawns;
         });
+        load_into::<ModerationService>(dir, MODERATION_FILE, logger, |moderation| {
+            state.moderation = moderation;
+        });
+        load_into::<KitsService>(dir, KITS_FILE, logger, |kits| {
+            state.kits = kits;
+        });
+        state.dirty = false;
         drop(state);
         if let Some(economy) = loaded_economy {
             *self.write_economy() = economy;
@@ -182,16 +203,26 @@ impl EssentialsService {
     }
 
     fn save(&self) -> Result<()> {
-        let state = self.lock();
-        let Some(dir) = state.data_dir.as_deref() else {
+        let mut state = self.lock();
+        let Some(dir) = state.data_dir.clone() else {
             return Ok(());
         };
-        write_state(dir, CONFIG_FILE, &state.config)?;
-        write_state(dir, ECONOMY_FILE, &*self.read_economy())?;
-        write_state(dir, HOMES_FILE, &state.homes)?;
-        write_state(dir, WARPS_FILE, &state.warps)?;
-        write_state(dir, SPAWNS_FILE, &state.spawns)?;
+        write_state(&dir, CONFIG_FILE, &state.config)?;
+        write_state(&dir, ECONOMY_FILE, &*self.read_economy())?;
+        write_state(&dir, HOMES_FILE, &state.homes)?;
+        write_state(&dir, WARPS_FILE, &state.warps)?;
+        write_state(&dir, SPAWNS_FILE, &state.spawns)?;
+        write_state(&dir, MODERATION_FILE, &state.moderation)?;
+        write_state(&dir, KITS_FILE, &state.kits)?;
+        state.dirty = false;
         Ok(())
+    }
+
+    fn save_if_dirty(&self) -> Result<()> {
+        if !self.lock().dirty {
+            return Ok(());
+        }
+        self.save()
     }
 
     pub fn join_count(&self) -> u64 {
@@ -211,6 +242,7 @@ impl EssentialsService {
         let player = from_sdk_player_id(player);
         state.online.insert(player);
         state.joins = state.joins.saturating_add(1);
+        state.dirty = true;
         self.write_economy().create_account(player);
     }
 
@@ -280,14 +312,40 @@ impl Plugin for EssentialsPlugin {
         });
 
         let quit_service = self.service.clone();
-        ctx.subscribe::<PlayerQuitEvent>(EventPriority::Normal, move |event, _server| {
+        ctx.subscribe::<PlayerQuitEvent>(EventPriority::Normal, move |event, server| {
             quit_service.on_quit(event.player);
+            if let Err(error) = quit_service.save() {
+                server.logger().warn(PLUGIN_NAME, &error.to_string());
+            }
         });
+
+        let autosave_service = self.service.clone();
+        let owner = ctx.folia_owner();
+        let task = ctx
+            .server()
+            .global_scheduler_mut()
+            .run_at_fixed_rate(
+                &owner,
+                AUTOSAVE_INTERVAL_TICKS,
+                AUTOSAVE_INTERVAL_TICKS,
+                Box::new(move |server, _handle| {
+                    if let Err(error) = autosave_service.save_if_dirty() {
+                        server.logger().warn(PLUGIN_NAME, &error.to_string());
+                    }
+                }),
+            )?;
+        self.service.lock().autosave_task = Some(task);
 
         register_core_commands(ctx)
     }
 
     fn on_disable(&mut self, ctx: &mut PluginContext<'_>) -> SdkResult<()> {
+        let owner = ctx.folia_owner();
+        if let Some(task) = self.service.lock().autosave_task.take()
+            && let Err(error) = ctx.server().global_scheduler_mut().cancel(&owner, task)
+        {
+            ctx.logger().warn(PLUGIN_NAME, &error.to_string());
+        }
         if let Some(registry) = ctx.server().services().get::<VaultRegistry>() {
             registry.unregister_economy(PLUGIN_NAME);
         }
@@ -1339,6 +1397,9 @@ fn handle_fly(
         Err(result) => return result,
     };
     let enabled = service.lock().moderation.toggle_fly(target);
+    if let Err(err) = service.save() {
+        return fail(err);
+    }
     server.with_player(to_sdk_player_id(target), &mut |player| {
         player.set_allow_flight(enabled);
         player.set_flying(enabled);
@@ -1368,6 +1429,9 @@ fn handle_god(
         Err(result) => return result,
     };
     let enabled = service.lock().moderation.toggle_god(target);
+    if let Err(err) = service.save() {
+        return fail(err);
+    }
     let message = format!(
         "God mode {} for {}.",
         if enabled { "enabled" } else { "disabled" },
@@ -1393,6 +1457,9 @@ fn handle_vanish(
         Err(result) => return result,
     };
     let enabled = service.lock().moderation.toggle_vanish(target);
+    if let Err(err) = service.save() {
+        return fail(err);
+    }
     let message = format!(
         "Vanish {} for {}.",
         if enabled { "enabled" } else { "disabled" },
@@ -1443,6 +1510,9 @@ fn handle_mute(
             .mute(target, actor_player(ctx), duration, reason, now_secs());
     match result {
         Ok(_) => {
+            if let Err(err) = service.save() {
+                return fail(err);
+            }
             let message = format!("Muted {}.", target_name(ctx, target));
             sink.send_message(&message);
             CommandResult::Ok(Some(message))
@@ -1466,7 +1536,11 @@ fn handle_unmute(
         Ok(service) => service,
         Err(result) => return result,
     };
-    if service.lock().moderation.unmute(target) {
+    let changed = service.lock().moderation.unmute(target);
+    if changed {
+        if let Err(err) = service.save() {
+            return fail(err);
+        }
         let message = format!("Unmuted {name}.");
         sink.send_message(&message);
         CommandResult::Ok(Some(message))
@@ -1502,6 +1576,9 @@ fn handle_kick(
         .lock()
         .moderation
         .kick(target, actor_player(ctx), reason, now_secs());
+    if let Err(err) = service.save() {
+        return fail(err);
+    }
     let kick_reason = Component::text(record.reason.clone());
     server.with_player(to_sdk_player_id(target), &mut |player| {
         player.kick(&kick_reason);
@@ -1547,6 +1624,9 @@ fn handle_tempban(
             .tempban(target, actor_player(ctx), duration, reason, now_secs());
     match result {
         Ok(_) => {
+            if let Err(err) = service.save() {
+                return fail(err);
+            }
             let message = format!("Temporarily banned {name} for {raw_duration}.");
             sink.send_message(&message);
             CommandResult::Ok(Some(message))
@@ -1570,7 +1650,11 @@ fn handle_unban(
         Ok(service) => service,
         Err(result) => return result,
     };
-    if service.lock().moderation.unban(target) {
+    let changed = service.lock().moderation.unban(target);
+    if changed {
+        if let Err(err) = service.save() {
+            return fail(err);
+        }
         let message = format!("Unbanned {name}.");
         sink.send_message(&message);
         CommandResult::Ok(Some(message))
@@ -2332,6 +2416,9 @@ fn handle_kit(
         .claim_kit(player, name, now_secs(), false);
     match result {
         Ok(items) => {
+            if let Err(err) = service.save() {
+                return fail(err);
+            }
             if let Err(error) = grant_kit_items(server, player, &items) {
                 return CommandResult::Error(error);
             }
@@ -2381,6 +2468,9 @@ fn handle_delkit(
     };
     match service.delete_kit(name) {
         Ok(entry) => {
+            if let Err(err) = service.save() {
+                return fail(err);
+            }
             let message = format!("Kit '{}' deleted.", entry.name);
             sink.send_message(&message);
             CommandResult::Ok(Some(message))
@@ -2494,6 +2584,9 @@ fn handle_heal(
         Err(result) => return result,
     };
     service.lock().moderation.heal(target);
+    if let Err(err) = service.save() {
+        return fail(err);
+    }
     server.with_player(to_sdk_player_id(target), &mut |player| {
         let _ = player.set_health(20.0);
         player.set_food_level(20);
@@ -2519,6 +2612,9 @@ fn handle_feed(
         Err(result) => return result,
     };
     service.lock().moderation.feed(target);
+    if let Err(err) = service.save() {
+        return fail(err);
+    }
     server.with_player(to_sdk_player_id(target), &mut |player| {
         player.set_food_level(20);
     });

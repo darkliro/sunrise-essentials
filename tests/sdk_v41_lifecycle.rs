@@ -2,7 +2,9 @@
 
 use sunrise_essentials::kits::KitDelay;
 use sunrise_essentials::kits::KitItem;
-use sunrise_essentials::sdk_plugin::{EssentialsPlugin, EssentialsService};
+use sunrise_essentials::sdk_plugin::{
+    AUTOSAVE_INTERVAL_TICKS, EssentialsPlugin, EssentialsService,
+};
 use sunrise_plugin_sdk::actor::{CommandActor, VecMessageSink};
 use sunrise_plugin_sdk::error::SdkResult;
 use sunrise_plugin_sdk::event::dispatch_event_observe;
@@ -338,6 +340,146 @@ fn homes_warps_and_economy_survive_disable_and_re_enable() -> SdkResult<()> {
     assert!(matches!(result, Ok(CommandResult::Ok(Some(_)))));
 
     manager.disable_all(&mut host)?;
+    Ok(())
+}
+
+#[test]
+fn moderation_and_kits_survive_disable_and_re_enable() -> SdkResult<()> {
+    let world = WorldId::new("overworld")?;
+    let player = PlayerId::new(0x2222_4444_6666_8888_aaaa_cccc_eeee_0000);
+    let other = PlayerId::new(0x1357_9bdf_2468_ace0_1111_2222_3333_4444);
+    let spawn = Location::at(world, 0.0, 64.0, 0.0);
+
+    let data_dir = tempfile::tempdir().expect("temporary data directory");
+    let mut host = LiveServerHost::new();
+    host.server_mut().set_data_dir(data_dir.path());
+    host.server_mut()
+        .add_player(MockPlayer::new(player, "Steve", spawn.clone()));
+    host.server_mut()
+        .add_player(MockPlayer::new(other, "Alex", spawn.clone()));
+
+    let mut manager = PluginManager::new();
+    manager.register(Box::new(EssentialsPlugin::new()))?;
+    manager.enable_all(&mut host)?;
+    let service = host.services().require::<EssentialsService>()?.clone();
+    let actor = CommandActor::player(PlayerRef::new(player, "Steve"), Some(spawn.clone()));
+
+    service
+        .create_kit(
+            "starter",
+            KitDelay::CooldownSecs(300),
+            vec![KitItem::new("stone_sword", 1)],
+        )
+        .expect("create kit");
+    let (result, _) = dispatch(&mut host, &actor, "/kit starter");
+    assert!(matches!(result, Ok(CommandResult::Ok(Some(_)))));
+    let (result, _) = dispatch(&mut host, &actor, "/mute Alex 10m spam");
+    assert!(matches!(result, Ok(CommandResult::Ok(Some(_)))));
+    let (result, _) = dispatch(&mut host, &actor, "/tempban Alex 1h griefing");
+    assert!(matches!(result, Ok(CommandResult::Ok(Some(_)))));
+
+    manager.disable_all(&mut host)?;
+    let plugin_dir = data_dir.path().join("sunrise-essentials");
+    assert!(plugin_dir.join("moderation.json").exists());
+    assert!(plugin_dir.join("kits.json").exists());
+
+    let mut manager = PluginManager::new();
+    manager.register(Box::new(EssentialsPlugin::new()))?;
+    manager.enable_all(&mut host)?;
+    let restored = host.services().require::<EssentialsService>()?.clone();
+    assert_eq!(restored.kit_names(), vec!["starter".to_owned()]);
+
+    let (result, _) = dispatch(&mut host, &actor, "/kit starter");
+    assert!(
+        matches!(result, Ok(CommandResult::Error(ref message)) if message.contains("cooldown")),
+        "kit cooldown should survive reload: {result:?}"
+    );
+    let (result, _) = dispatch(&mut host, &actor, "/unmute Alex");
+    assert!(
+        matches!(result, Ok(CommandResult::Ok(Some(_)))),
+        "mute should survive reload: {result:?}"
+    );
+    let (result, _) = dispatch(&mut host, &actor, "/unban Alex");
+    assert!(
+        matches!(result, Ok(CommandResult::Ok(Some(_)))),
+        "ban should survive reload: {result:?}"
+    );
+
+    manager.disable_all(&mut host)?;
+    Ok(())
+}
+
+#[test]
+fn quit_event_flushes_dirty_state() -> SdkResult<()> {
+    let data_dir = tempfile::tempdir().expect("temporary data directory");
+    let mut host = LiveServerHost::new();
+    host.server_mut().set_data_dir(data_dir.path());
+
+    let mut manager = PluginManager::new();
+    manager.register(Box::new(EssentialsPlugin::new()))?;
+    manager.enable_all(&mut host)?;
+    let service = host.services().require::<EssentialsService>()?.clone();
+    service
+        .create_kit(
+            "quitkit",
+            KitDelay::NoCooldown,
+            vec![KitItem::new("stone", 1)],
+        )
+        .expect("create kit");
+    let kits_path = data_dir
+        .path()
+        .join("sunrise-essentials")
+        .join("kits.json");
+    assert!(!kits_path.exists());
+
+    let player = PlayerId::new(0x5555_6666_7777_8888_9999_aaaa_bbbb_cccc);
+    dispatch_event_observe(
+        &mut host,
+        &mut PlayerQuitEvent {
+            player,
+            quit_message: None,
+        },
+    )?;
+    assert!(kits_path.exists());
+    let contents = std::fs::read_to_string(&kits_path).expect("kits file readable");
+    assert!(contents.contains("quitkit"));
+
+    manager.disable_all(&mut host)?;
+    Ok(())
+}
+
+#[test]
+fn periodic_autosave_flushes_dirty_state_and_stops_on_disable() -> SdkResult<()> {
+    let data_dir = tempfile::tempdir().expect("temporary data directory");
+    let mut host = LiveServerHost::new();
+    host.server_mut().set_data_dir(data_dir.path());
+
+    let mut manager = PluginManager::new();
+    manager.register(Box::new(EssentialsPlugin::new()))?;
+    manager.enable_all(&mut host)?;
+    let service = host.services().require::<EssentialsService>()?.clone();
+    service
+        .create_kit(
+            "autokit",
+            KitDelay::NoCooldown,
+            vec![KitItem::new("dirt", 1)],
+        )
+        .expect("create kit");
+    let kits_path = data_dir
+        .path()
+        .join("sunrise-essentials")
+        .join("kits.json");
+    assert!(!kits_path.exists());
+
+    host.advance_folia(AUTOSAVE_INTERVAL_TICKS);
+    assert!(kits_path.exists());
+    let contents = std::fs::read_to_string(&kits_path).expect("kits file readable");
+    assert!(contents.contains("autokit"));
+
+    manager.disable_all(&mut host)?;
+    std::fs::remove_file(&kits_path).expect("remove saved kits");
+    host.advance_folia(AUTOSAVE_INTERVAL_TICKS);
+    assert!(!kits_path.exists());
     Ok(())
 }
 
