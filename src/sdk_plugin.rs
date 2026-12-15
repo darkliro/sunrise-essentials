@@ -10,14 +10,17 @@ use sunrise_plugin_sdk::actor::MessageSink;
 use sunrise_plugin_sdk::brigadier::ArgumentType;
 use sunrise_plugin_sdk::command::{ArgSpec, CommandContext, CommandHandler, CommandSpec};
 use sunrise_plugin_sdk::component::Component;
+use sunrise_plugin_sdk::effect::{EffectHost, EffectOwner};
 use sunrise_plugin_sdk::environment::WeatherState;
 use sunrise_plugin_sdk::error::SdkResult;
 use sunrise_plugin_sdk::event::EventPriority;
+use sunrise_plugin_sdk::feedback::{Particle, Sound, SoundCategory};
 use sunrise_plugin_sdk::events::player::{PlayerJoinEvent, PlayerQuitEvent};
 use sunrise_plugin_sdk::identity::{PlayerId as SdkPlayerId, WorldId};
 use sunrise_plugin_sdk::inventory::{Inventory as SdkInventory, InventoryKind as SdkInventoryKind};
 use sunrise_plugin_sdk::item::{ItemStack as SdkItemStack, MAX_STACK_SIZE, MaterialId};
 use sunrise_plugin_sdk::lifecycle::PluginLogger;
+use sunrise_plugin_sdk::pdc::NamespacedKey;
 use sunrise_plugin_sdk::manager::{Plugin, PluginContext};
 use sunrise_plugin_sdk::plugin::{ApiVersion, CommandResult, PluginMeta};
 use sunrise_plugin_sdk::server::ServerContext;
@@ -72,6 +75,7 @@ struct EssentialsState {
     joins: u64,
     quits: u64,
     data_dir: Option<PathBuf>,
+    effect_owner: Option<EffectOwner>,
 }
 
 /// Shared Essentials core state exposed to other plugins through the service registry.
@@ -257,6 +261,13 @@ impl Plugin for EssentialsPlugin {
             .map_err(|error| sunrise_plugin_sdk::error::SdkError::PluginError(error.to_string()))?;
         ctx.register_service(Arc::new(self.service.clone()))?;
 
+        let effect_owner = if ctx.server().effect_host().is_some() {
+            Some(ctx.effect_owner())
+        } else {
+            None
+        };
+        self.service.lock().effect_owner = effect_owner;
+
         if let Some(registry) = ctx.server().services().get::<VaultRegistry>() {
             let bridge: Arc<dyn VaultEconomy> =
                 Arc::new(VaultEconomyBridge::new(self.service.economy_ledger()));
@@ -284,6 +295,7 @@ impl Plugin for EssentialsPlugin {
             ctx.logger().warn(PLUGIN_NAME, &error.to_string());
         }
         let mut state = self.service.lock();
+        state.effect_owner = None;
         state.online.clear();
         Ok(())
     }
@@ -3186,11 +3198,61 @@ fn move_player(server: &mut dyn ServerContext, player: PlayerId, location: &Loca
     let Ok(destination) = to_sdk_location(location) else {
         return false;
     };
+    let owner = match service_from(server) {
+        Ok(service) => service.lock().effect_owner.clone(),
+        Err(_) => None,
+    };
+    let mut origin = None;
     let mut teleported = false;
     server.with_player(to_sdk_player_id(player), &mut |target| {
+        origin = Some(from_sdk_location(&target.location()));
         teleported = target.teleport(destination.clone()).is_ok();
     });
+    if teleported && let Some(origin) = origin.as_ref() {
+        let host = server.effect_host();
+        emit_teleport_effects_with(host, owner.as_ref(), player, origin, location);
+    }
     teleported
+}
+
+fn teleport_particle() -> Particle {
+    Particle::new(
+        NamespacedKey::from_static("minecraft", "portal"),
+        16,
+        0.2,
+        0.2,
+        0.2,
+        0.05,
+    )
+}
+
+fn teleport_sound() -> Sound {
+    Sound {
+        key: NamespacedKey::from_static("minecraft", "entity.enderman.teleport"),
+        category: SoundCategory::Master,
+        volume: 1.0,
+        pitch: 1.0,
+    }
+}
+
+fn emit_teleport_effects_with(
+    host: Option<&mut dyn EffectHost>,
+    owner: Option<&EffectOwner>,
+    player: PlayerId,
+    origin: &Location,
+    destination: &Location,
+) {
+    let (Some(host), Some(owner)) = (host, owner) else {
+        return;
+    };
+    let particle = teleport_particle();
+    if let Ok(location) = to_sdk_location(origin) {
+        let _ = host.spawn_particle(owner, &location, &particle);
+    }
+    if let Ok(location) = to_sdk_location(destination) {
+        let _ = host.spawn_particle(owner, &location, &particle);
+    }
+    let _ = host.play_sound(owner, to_sdk_player_id(player), &teleport_sound());
 }
 
 fn actor_or_player_location(
@@ -3292,6 +3354,9 @@ fn fail(err: EssentialsError) -> CommandResult {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use sunrise_plugin_sdk::effect::{EffectEngine, EffectPacket};
+    use sunrise_plugin_sdk::live_host::LiveServerHost;
+    use sunrise_plugin_sdk::manager::PluginManager;
 
     #[test]
     fn the_plugin_declares_the_v50_api() {
@@ -3299,5 +3364,93 @@ mod tests {
         let meta = plugin.meta();
         assert_eq!(meta.name, PLUGIN_NAME);
         assert_eq!(meta.api_version, Some(ApiVersion::new(8, 0)));
+    }
+
+    #[test]
+    fn teleport_effects_use_the_effect_host_and_generation_owner() -> SdkResult<()> {
+        let mut host = LiveServerHost::new();
+        let owner = host.plugin_context(PLUGIN_NAME).effect_owner();
+        let origin = Location::new("world", 0.0, 64.0, 0.0);
+        let destination = Location::new("world", 8.0, 70.0, -4.0);
+        let mut effects = EffectEngine::new();
+
+        emit_teleport_effects_with(
+            Some(&mut effects),
+            Some(&owner),
+            7,
+            &origin,
+            &destination,
+        );
+
+        let packets = effects.packets();
+        assert_eq!(packets.len(), 3);
+        assert!(matches!(packets[0], EffectPacket::Particle { .. }));
+        assert!(matches!(packets[1], EffectPacket::Particle { .. }));
+        assert!(matches!(
+            &packets[2],
+            EffectPacket::Sound { player, .. } if *player == to_sdk_player_id(7)
+        ));
+        assert!(packets.iter().all(|packet| packet.owner() == PLUGIN_NAME));
+
+        assert_eq!(effects.cleanup_plugin_direct(PLUGIN_NAME), 3);
+        assert!(EffectHost::play_sound(
+            &mut effects,
+            &owner,
+            to_sdk_player_id(7),
+            &teleport_sound(),
+        )
+        .is_err());
+        let reloaded = host.plugin_context(PLUGIN_NAME).effect_owner();
+        assert!(reloaded.generation() > owner.generation());
+        assert!(EffectHost::play_sound(
+            &mut effects,
+            &reloaded,
+            to_sdk_player_id(7),
+            &teleport_sound(),
+        )
+        .is_ok());
+        Ok(())
+    }
+
+    #[test]
+    fn teleport_effects_fall_back_when_effect_host_is_missing() {
+        let origin = Location::new("world", 0.0, 64.0, 0.0);
+        let destination = Location::new("world", 1.0, 64.0, 1.0);
+        emit_teleport_effects_with(None, None, 1, &origin, &destination);
+
+        let mut host = LiveServerHost::new();
+        assert!(server_effect_host_is_none(&mut host));
+        let owner = host.plugin_context(PLUGIN_NAME).effect_owner();
+        emit_teleport_effects_with(None, Some(&owner), 1, &origin, &destination);
+    }
+
+    fn server_effect_host_is_none(host: &mut LiveServerHost) -> bool {
+        host.effect_host().is_none()
+    }
+
+    #[test]
+    fn plugin_clears_owned_effect_owner_on_disable_and_reload() -> SdkResult<()> {
+        let data_dir = tempfile::tempdir().expect("temporary data directory");
+        let mut host = LiveServerHost::new();
+        host.server_mut().set_data_dir(data_dir.path());
+        let mut manager = PluginManager::new();
+        manager.register(Box::new(EssentialsPlugin::new()))?;
+        manager.enable_all(&mut host)?;
+        let service = host.services().require::<EssentialsService>()?.clone();
+        assert!(service.lock().effect_owner.is_none());
+        let owner = host.plugin_context("probe").effect_owner();
+        service.lock().effect_owner = Some(owner);
+        assert!(service.lock().effect_owner.is_some());
+
+        manager.disable_all(&mut host)?;
+        assert!(service.lock().effect_owner.is_none());
+
+        let mut manager = PluginManager::new();
+        manager.register(Box::new(EssentialsPlugin::new()))?;
+        manager.enable_all(&mut host)?;
+        let reloaded = host.services().require::<EssentialsService>()?.clone();
+        assert!(reloaded.lock().effect_owner.is_none());
+        manager.disable_all(&mut host)?;
+        Ok(())
     }
 }
