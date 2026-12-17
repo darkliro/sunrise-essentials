@@ -1,4 +1,5 @@
-//! `sunrise-essentials`: First-party, modular EssentialsX-parity engine for Sunrise servers.
+#![forbid(unsafe_code)]
+//! `sunrise-essentials`: First-party, modular EssentialsX-compatible engine for Sunrise servers.
 //!
 //! Core shared types live here so Wave 1 slices can build cleanly against a frozen seam.
 

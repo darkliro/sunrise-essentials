@@ -85,9 +85,9 @@ checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 
 [[package]]
 name = "indexmap"
-version = "2.14.2"
+version = "2.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855"
+checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
 dependencies = [
  "equivalent",
  "hashbrown",
@@ -258,6 +258,7 @@ dependencies = [
 [[package]]
 name = "sunrise-plugin-sdk"
 version = "8.1.2"
+source = "git+https://github.com/darkliro/sunrise-plugin-sdk?tag=v8.1.2#8b8ff298440acf096fef69845c4f9f19e2d97e90"
 dependencies = [
  "serde",
 ]
@@ -265,6 +266,7 @@ dependencies = [
 [[package]]
 name = "sunrise-vault"
 version = "0.1.0"
+source = "git+https://github.com/darkliro/sunrise-vault?rev=d5e9fd5ece7e885bafcdae978a0f7f0905bd3f09#d5e9fd5ece7e885bafcdae978a0f7f0905bd3f09"
 dependencies = [
  "serde",
  "serde_json",
