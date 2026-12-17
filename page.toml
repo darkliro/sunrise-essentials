@@ -1,0 +1,28 @@
+name = "Sunrise Essentials"
+summary = "EssentialsX-compatible suite with homes, warps, kits, teleports, economy, moderation and chat tools for Sunrise."
+description = """
+Clean-room EssentialsX-compatible plugin for Sunrise servers with zero upstream Java code.
+
+## Features
+
+- Homes, warps, spawn, kits, teleport requests and player utilities (`/home`, `/sethome`, `/warp`, `/spawn`, `/kit`, `/tpa`, `/back`, `/top`)
+- Economy commands (`/balance`, `/pay`, `/eco`, `/balancetop`) with an optional Vault bridge
+- Moderation tools (`/kick`, `/tempban`, `/unban`, `/mute`, `/unmute`), chat (`/msg`, `/reply`, `/ignore`, `/broadcast`) and staff utilities (`/fly`, `/god`, `/heal`, `/feed`, `/vanish`, `/invsee`)
+- Atomic JSON persistence for config, economy, homes, warps, spawns, moderation and kits with fixed-rate autosave
+- `EssentialsService` registered in the host service registry
+
+## Requirements
+
+- Sunrise server with Plugin SDK 8.x (API 0.2), server side
+- `sunrise-vault` for optional economy provider integration
+"""
+authors = ["darkliro"]
+license = "MIT"
+homepage = "https://github.com/darkliro/sunrise-essentials"
+issues = "https://github.com/darkliro/sunrise-essentials/issues"
+icon = "icon.png"
+categories = ["utility", "social"]
+
+[[screenshots]]
+path = "overview.png"
+caption = "Sunrise Essentials overview"
