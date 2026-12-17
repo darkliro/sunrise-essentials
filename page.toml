@@ -17,7 +17,7 @@ Clean-room EssentialsX-compatible plugin for Sunrise servers with zero upstream 
 - `sunrise-vault` for optional economy provider integration
 """
 authors = ["darkliro"]
-license = "MIT"
+license = "PolyForm-Shield-1.0.0"
 homepage = "https://github.com/darkliro/sunrise-essentials"
 issues = "https://github.com/darkliro/sunrise-essentials/issues"
 icon = "icon.png"
