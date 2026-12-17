@@ -135,9 +135,10 @@ mod tests {
         let flag = Arc::clone(&executed);
 
         // A token is minted per call site, so nothing here depends on it being `Copy`.
-        let task_id = schedule_delayed_action(&mut scheduler, ctx.scheduler_owner(), 3, move |_| {
-            flag.store(true, Ordering::SeqCst);
-        })?;
+        let task_id =
+            schedule_delayed_action(&mut scheduler, ctx.scheduler_owner(), 3, move |_| {
+                flag.store(true, Ordering::SeqCst);
+            })?;
         assert!(scheduler.is_scheduled(task_id));
 
         scheduler.tick();
@@ -149,9 +150,10 @@ mod tests {
 
         let cancelled_flag = Arc::new(AtomicBool::new(false));
         let flag2 = Arc::clone(&cancelled_flag);
-        let cancel_id = schedule_delayed_action(&mut scheduler, ctx.scheduler_owner(), 2, move |_| {
-            flag2.store(true, Ordering::SeqCst);
-        })?;
+        let cancel_id =
+            schedule_delayed_action(&mut scheduler, ctx.scheduler_owner(), 2, move |_| {
+                flag2.store(true, Ordering::SeqCst);
+            })?;
         scheduler.cancel(&ctx.scheduler_owner(), cancel_id)?;
         scheduler.tick();
         scheduler.tick();

@@ -14,15 +14,15 @@ use sunrise_plugin_sdk::effect::{EffectHost, EffectOwner};
 use sunrise_plugin_sdk::environment::WeatherState;
 use sunrise_plugin_sdk::error::SdkResult;
 use sunrise_plugin_sdk::event::EventPriority;
+use sunrise_plugin_sdk::events::player::{PlayerJoinEvent, PlayerQuitEvent};
 use sunrise_plugin_sdk::feedback::{Particle, Sound, SoundCategory};
 use sunrise_plugin_sdk::folia::FoliaTaskId;
-use sunrise_plugin_sdk::events::player::{PlayerJoinEvent, PlayerQuitEvent};
 use sunrise_plugin_sdk::identity::{PlayerId as SdkPlayerId, WorldId};
 use sunrise_plugin_sdk::inventory::{Inventory as SdkInventory, InventoryKind as SdkInventoryKind};
 use sunrise_plugin_sdk::item::{ItemStack as SdkItemStack, MAX_STACK_SIZE, MaterialId};
 use sunrise_plugin_sdk::lifecycle::PluginLogger;
-use sunrise_plugin_sdk::pdc::NamespacedKey;
 use sunrise_plugin_sdk::manager::{Plugin, PluginContext};
+use sunrise_plugin_sdk::pdc::NamespacedKey;
 use sunrise_plugin_sdk::plugin::{ApiVersion, CommandResult, PluginMeta};
 use sunrise_plugin_sdk::server::ServerContext;
 use sunrise_plugin_sdk::spatial::Location as SdkLocation;
@@ -321,19 +321,16 @@ impl Plugin for EssentialsPlugin {
 
         let autosave_service = self.service.clone();
         let owner = ctx.folia_owner();
-        let task = ctx
-            .server()
-            .global_scheduler_mut()
-            .run_at_fixed_rate(
-                &owner,
-                AUTOSAVE_INTERVAL_TICKS,
-                AUTOSAVE_INTERVAL_TICKS,
-                Box::new(move |server, _handle| {
-                    if let Err(error) = autosave_service.save_if_dirty() {
-                        server.logger().warn(PLUGIN_NAME, &error.to_string());
-                    }
-                }),
-            )?;
+        let task = ctx.server().global_scheduler_mut().run_at_fixed_rate(
+            &owner,
+            AUTOSAVE_INTERVAL_TICKS,
+            AUTOSAVE_INTERVAL_TICKS,
+            Box::new(move |server, _handle| {
+                if let Err(error) = autosave_service.save_if_dirty() {
+                    server.logger().warn(PLUGIN_NAME, &error.to_string());
+                }
+            }),
+        )?;
         self.service.lock().autosave_task = Some(task);
 
         register_core_commands(ctx)
@@ -3470,13 +3467,7 @@ mod tests {
         let destination = Location::new("world", 8.0, 70.0, -4.0);
         let mut effects = EffectEngine::new();
 
-        emit_teleport_effects_with(
-            Some(&mut effects),
-            Some(&owner),
-            7,
-            &origin,
-            &destination,
-        );
+        emit_teleport_effects_with(Some(&mut effects), Some(&owner), 7, &origin, &destination);
 
         let packets = effects.packets();
         assert_eq!(packets.len(), 3);
@@ -3489,22 +3480,21 @@ mod tests {
         assert!(packets.iter().all(|packet| packet.owner() == PLUGIN_NAME));
 
         assert_eq!(effects.cleanup_plugin_direct(PLUGIN_NAME), 3);
-        assert!(EffectHost::play_sound(
-            &mut effects,
-            &owner,
-            to_sdk_player_id(7),
-            &teleport_sound(),
-        )
-        .is_err());
+        assert!(
+            EffectHost::play_sound(&mut effects, &owner, to_sdk_player_id(7), &teleport_sound(),)
+                .is_err()
+        );
         let reloaded = host.plugin_context(PLUGIN_NAME).effect_owner();
         assert!(reloaded.generation() > owner.generation());
-        assert!(EffectHost::play_sound(
-            &mut effects,
-            &reloaded,
-            to_sdk_player_id(7),
-            &teleport_sound(),
-        )
-        .is_ok());
+        assert!(
+            EffectHost::play_sound(
+                &mut effects,
+                &reloaded,
+                to_sdk_player_id(7),
+                &teleport_sound(),
+            )
+            .is_ok()
+        );
         Ok(())
     }
 

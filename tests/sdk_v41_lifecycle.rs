@@ -426,10 +426,7 @@ fn quit_event_flushes_dirty_state() -> SdkResult<()> {
             vec![KitItem::new("stone", 1)],
         )
         .expect("create kit");
-    let kits_path = data_dir
-        .path()
-        .join("sunrise-essentials")
-        .join("kits.json");
+    let kits_path = data_dir.path().join("sunrise-essentials").join("kits.json");
     assert!(!kits_path.exists());
 
     let player = PlayerId::new(0x5555_6666_7777_8888_9999_aaaa_bbbb_cccc);
@@ -465,10 +462,7 @@ fn periodic_autosave_flushes_dirty_state_and_stops_on_disable() -> SdkResult<()>
             vec![KitItem::new("dirt", 1)],
         )
         .expect("create kit");
-    let kits_path = data_dir
-        .path()
-        .join("sunrise-essentials")
-        .join("kits.json");
+    let kits_path = data_dir.path().join("sunrise-essentials").join("kits.json");
     assert!(!kits_path.exists());
 
     host.advance_folia(AUTOSAVE_INTERVAL_TICKS);
